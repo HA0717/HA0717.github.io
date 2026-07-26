@@ -1,136 +1,226 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pads 物料需求核算器</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>衬片物料需求计算</title>
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #e0eafc, #cfdef3);
-            --card-bg: rgba(255, 255, 255, 0.85);
-            --text-main: #2c3e50;
-            --text-sub: #5c6c7c;
-            --input-bg: #ffffff;
-            --input-border: #cbd5e1;
-            --primary-color: #4f46e5;
-            --result-bg: #f8fafc;
-            --result-highlight: #4338ca;
-            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --primary-color: #4CAF50;
+            --primary-hover: #45a049;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border-color: #e0e0e0;
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-gradient: linear-gradient(135deg, #0f172a, #1e1b4b);
-                --card-bg: rgba(30, 41, 59, 0.85);
-                --text-main: #f1f5f9;
-                --text-sub: #94a3b8;
-                --input-bg: #0f172a;
-                --input-border: #334155;
-                --primary-color: #818cf8;
-                --result-bg: #0b1120;
-                --result-highlight: #a5b4fc;
-                --shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            /* 禁用网页文本选中，防止复制 */
+            user-select: none; 
+            -webkit-user-select: none;
+        }
+
+        .calculator-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 24px;
+            color: var(--text-main);
+            font-size: 24px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--border-color);
+            margin: 24px 0;
+        }
+
+        .result-section {
+            background-color: #f9fbf9;
+            border: 1px solid #e8f5e9;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .result-item {
+            margin-bottom: 16px;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .result-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .calc-process {
+            font-size: 13px;
+            color: var(--text-muted);
+            background-color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px dashed var(--border-color);
+        }
+
+        @media (max-width: 480px) {
+            .calculator-container {
+                padding: 20px;
+            }
+            
+            h2 {
+                font-size: 20px;
+            }
+            
+            .result-value {
+                font-size: 20px;
             }
         }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-
-        body { background: var(--bg-gradient); color: var(--text-main); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
-
-        .calculator-container { background: var(--card-bg); backdrop-filter: blur(12px); border-radius: 24px; padding: 40px; width: 100%; max-width: 500px; box-shadow: var(--shadow); border: 1px solid rgba(255, 255, 255, 0.1); }
-
-        .header { text-align: center; margin-bottom: 30px; }
-        .header h1 { font-size: 24px; font-weight: 700; color: var(--primary-color); }
-
-        .input-group { margin-bottom: 20px; }
-        .input-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
-        .input-wrapper { position: relative; display: flex; align-items: center; }
-        .input-wrapper input { width: 100%; background: var(--input-bg); border: 1px solid var(--input-border); color: var(--text-main); padding: 14px 16px; border-radius: 12px; font-size: 16px; outline: none; }
-
-        .result-panel { background: var(--result-bg); padding: 24px; border-radius: 16px; border: 1px solid var(--input-border); }
-        .result-item { margin-bottom: 24px; }
-        .result-row { display: flex; justify-content: space-between; align-items: center; }
-        .result-label { font-size: 16px; font-weight: 600; flex-shrink: 0; }
-        .result-value { font-size: 22px; font-weight: 700; color: var(--result-highlight); flex-shrink: 0; }
-        
-        /* 优化计算过程：强制单行显示，溢出滚动 */
-        .calc-wrapper { overflow-x: auto; margin-top: 8px; padding-bottom: 4px; }
-        .calc-formula { 
-            font-size: clamp(10px, 3.5vw, 12px); 
-            color: var(--text-sub); 
-            font-family: monospace; 
-            white-space: nowrap; 
-            display: inline-block;
-        }
-
-        input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
     </style>
-    
-    <script>
-        // 反调试安全防御
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'U')) {
-                e.preventDefault();
-                return false;
-            }
-        });
-        setInterval(() => { (function(){}).constructor("debugger")(); }, 1000);
-    </script>
 </head>
 <body>
 
-<div class="calculator-container">
-    <div class="header"><h1>Pads 物料核算</h1></div>
-
-    <div class="input-group">
-        <label>单片浮料重量 (g)</label>
-        <div class="input-wrapper"><input type="number" id="topGrams" step="0.1" min="0" oninput="calculate()"></div>
-    </div>
-    <div class="input-group">
-        <label>单片底料重量 (g)</label>
-        <div class="input-wrapper"><input type="number" id="bottomGrams" step="0.1" min="0" oninput="calculate()"></div>
-    </div>
-    <div class="input-group">
-        <label>Pads 总数量 (片)</label>
-        <div class="input-wrapper"><input type="number" id="padCount" step="1" min="0" oninput="calculate()"></div>
-    </div>
-
-    <div class="result-panel">
-        <div class="result-item">
-            <div class="result-row">
-                <span class="result-label">所需总浮料：</span>
-                <span class="result-value"><span id="totalTop">0.000</span> <small style="font-size:12px;">kg (公斤)</small></span>
-            </div>
-            <div class="calc-wrapper"><div class="calc-formula" id="topFormula">计算过程：0g × 0片 ÷ 1000 = 0.000 kg</div></div>
+    <div class="calculator-container">
+        <h2>刹车片物料核算</h2>
+        
+        <div class="input-group">
+            <label for="setsCount">刹车片套数 (1套=4片)</label>
+            <input type="number" id="setsCount" placeholder="请输入套数" min="0" oninput="calculate()">
         </div>
-        <div class="result-item">
-            <div class="result-row">
-                <span class="result-label">所需总底料：</span>
-                <span class="result-value"><span id="totalBottom">0.000</span> <small style="font-size:12px;">kg (公斤)</small></span>
+
+        <div class="input-group">
+            <label for="baseWeight">单片底料重量 (g)</label>
+            <input type="number" id="baseWeight" placeholder="请输入克数" min="0" oninput="calculate()">
+        </div>
+
+        <div class="input-group">
+            <label for="frictionWeight">单片浮料重量 (g)</label>
+            <input type="number" id="frictionWeight" placeholder="请输入克数" min="0" oninput="calculate()">
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="result-section">
+            <div class="result-item">
+                <div class="result-title">所需总底料</div>
+                <div class="result-value" id="totalBase">0.000 kg</div>
+                <div class="calc-process" id="baseProcess">计算过程：0套 × 4片/套 × 0g ÷ 1000 = 0.000 kg</div>
             </div>
-            <div class="calc-wrapper"><div class="calc-formula" id="bottomFormula">计算过程：0g × 0片 ÷ 1000 = 0.000 kg</div></div>
+
+            <div class="result-item">
+                <div class="result-title">所需总浮料</div>
+                <div class="result-value" id="totalFriction">0.000 kg</div>
+                <div class="calc-process" id="frictionProcess">计算过程：0套 × 4片/套 × 0g ÷ 1000 = 0.000 kg</div>
+            </div>
         </div>
     </div>
-</div>
 
-<script>
-    function calculate() {
-        const topGrams = parseFloat(document.getElementById('topGrams').value) || 0;
-        const bottomGrams = parseFloat(document.getElementById('bottomGrams').value) || 0;
-        const padCount = parseFloat(document.getElementById('padCount').value) || 0;
+    <script>
+        // --- 核心计算逻辑 ---
+        function calculate() {
+            const sets = parseFloat(document.getElementById('setsCount').value) || 0;
+            const baseWeight = parseFloat(document.getElementById('baseWeight').value) || 0;
+            const frictionWeight = parseFloat(document.getElementById('frictionWeight').value) || 0;
 
-        const totalTopKg = (topGrams * padCount) / 1000;
-        const totalBottomKg = (bottomGrams * padCount) / 1000;
+            const totalPads = sets * 4;
+            
+            const totalBaseKg = (totalPads * baseWeight) / 1000;
+            const totalFrictionKg = (totalPads * frictionWeight) / 1000;
 
-        document.getElementById('totalTop').textContent = totalTopKg.toFixed(3);
-        document.getElementById('totalBottom').textContent = totalBottomKg.toFixed(3);
+            document.getElementById('totalBase').innerText = totalBaseKg.toFixed(3) + ' kg';
+            document.getElementById('totalFriction').innerText = totalFrictionKg.toFixed(3) + ' kg';
 
-        document.getElementById('topFormula').textContent = `计算过程：${topGrams}g × ${padCount}片 ÷ 1000 = ${totalTopKg.toFixed(3)} kg`;
-        document.getElementById('bottomFormula').textContent = `计算过程：${bottomGrams}g × ${padCount}片 ÷ 1000 = ${totalBottomKg.toFixed(3)} kg`;
-    }
-</script>
+            document.getElementById('baseProcess').innerText = 
+                `计算过程：${sets}套 × 4片/套 × ${baseWeight}g ÷ 1000 = ${totalBaseKg.toFixed(3)} kg`;
+                
+            document.getElementById('frictionProcess').innerText = 
+                `计算过程：${sets}套 × 4片/套 × ${frictionWeight}g ÷ 1000 = ${totalFrictionKg.toFixed(3)} kg`;
+        }
+
+        // --- 防御性代码区：防止小白查看源码 ---
+        
+        // 1. 禁用右键菜单
+        document.addEventListener('contextmenu', function(event) {
+            event.preventDefault();
+        });
+
+        // 2. 拦截常用开发者快捷键
+        document.addEventListener('keydown', function(event) {
+            // 拦截 F12
+            if (event.key === 'F12' || event.keyCode === 123) {
+                event.preventDefault();
+            }
+            // 拦截 Ctrl+Shift+I (Windows/Linux 打开开发者工具) / Cmd+Opt+I (Mac)
+            if ((event.ctrlKey || event.metaKey) && event.shiftKey && (event.key === 'I' || event.key === 'i' || event.keyCode === 73)) {
+                event.preventDefault();
+            }
+            // 拦截 Ctrl+Shift+J (Windows/Linux 打开控制台) / Cmd+Opt+J (Mac)
+            if ((event.ctrlKey || event.metaKey) && event.shiftKey && (event.key === 'J' || event.key === 'j' || event.keyCode === 74)) {
+                event.preventDefault();
+            }
+            // 拦截 Ctrl+U (Windows/Linux 查看网页源代码) / Cmd+Opt+U (Mac)
+            if ((event.ctrlKey || event.metaKey) && (event.key === 'U' || event.key === 'u' || event.keyCode === 85)) {
+                event.preventDefault();
+            }
+        });
+    </script>
 
 </body>
 </html>
