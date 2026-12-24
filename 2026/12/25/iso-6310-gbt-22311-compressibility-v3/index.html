@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+
+
+
+
+    <meta name="keywords" content="压缩量,热膨胀,"/>
+
+
+
+    <meta name="description" content="刹车片看起来很坚硬，但在制动时，卡钳活塞施加的压力会使它产生微米级的厚度变化；随着温度升高，刹车片的厚度和压缩性能还会进一步改变。
+这些变化与制动系统的需液量、踏板行程、制动响应以及部分噪声和振动问题有关。
+ISO 6310:2009《道路车辆——制动衬片——压缩应变试验方法》 就是用来测量刹..."/>
+
+
+<meta name="Robots" content="all">
+
+
+    <title>haha | 刹车片压缩量与热膨胀：ISO 6310 和 GB/T 22311 对比及在线计算</title>
+
+
+<link rel="icon" href="/images/favicon.ico">
+
+<link rel="stylesheet" href="/css/font-awesome.min.css">
+
+
+<link rel="stylesheet" href="/css/atom-one-dark.css">
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+<script src="/js/highlight.min.js"></script>
+
+<meta name="generator" content="Hexo 5.2.0"></head>
+<body>
+    <div class="main-container">
+        <header class="header">
+    <div class="global-width">
+        <nav class="nav-box">
+            
+                <a class="nav-item" href="/"
+                
+                >首页</a>
+            
+                <a class="nav-item" href="/resume"
+                
+                >网站</a>
+            
+                <a class="nav-item" href="/IELTS"
+                
+                >Verba</a>
+            
+                <a class="nav-item" href="/ziliao"
+                
+                >资料</a>
+            
+                <a class="nav-item" href="/movies"
+                
+                >电影</a>
+            
+                <a class="nav-item" href="/curve"
+                
+                >曲线</a>
+            
+                <a class="nav-item" href="/calu"
+                
+                >kg</a>
+            
+                <a class="nav-item" href="/10086"
+                
+                >拾像</a>
+            
+        </nav>
+    </div>
+</header>
+
+        <section class="content global-width">
+            <div class="main">
+                <article class="box post">
+    <div class="post-title align-center detail-title">刹车片压缩量与热膨胀：ISO 6310 和 GB/T 22311 对比及在线计算</div>
+    <div class="post-meta align-center">
+        
+        <i class="fa fa-calendar"></i> <time>2026-12-25</time>
+        <span class="dotted">|</span>
+        <i class="fa fa-user"></i> 
+        
+            
+            
+                <i class="fa fa-tags"></i>
+                <a class="tag-none-link" href="/tags/%E5%8E%8B%E7%BC%A9%E9%87%8F/" rel="tag">压缩量</a>, <a class="tag-none-link" href="/tags/%E7%83%AD%E8%86%A8%E8%83%80/" rel="tag">热膨胀</a>
+            
+        
+    </div>
+
+    <div class="post-content">
+        <p>刹车片看起来很坚硬，但在制动时，卡钳活塞施加的压力会使它产生微米级的厚度变化；随着温度升高，刹车片的厚度和压缩性能还会进一步改变。</p>
+<p>这些变化与制动系统的需液量、踏板行程、制动响应以及部分噪声和振动问题有关。</p>
+<p><strong>ISO 6310:2009《道路车辆——制动衬片——压缩应变试验方法》</strong> 就是用来测量刹车片受力、受热时厚度变化的一项国际标准。</p>
+<p>本文以 ISO 6310:2009 和 GB/T 22311-2023 两份标准为基础，介绍乘用车液压盘式刹车片的压缩试验、热膨胀及国标差异。文末提供可直接输入数值的热压缩率和热膨胀率计算器。</p>
+<a id="more"></a>
+
+<h2 id="1-ISO-6310-2009-测的是什么？"><a href="#1-ISO-6310-2009-测的是什么？" class="headerlink" title="1. ISO 6310:2009 测的是什么？"></a>1. ISO 6310:2009 测的是什么？</h2><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>英文</th>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>常温压缩量</td>
+<td>Compressibility</td>
+<td>C</td>
+<td>常温下受压产生的净位移</td>
+</tr>
+<tr>
+<td>高温压缩量</td>
+<td>Hot compressibility</td>
+<td>C400</td>
+<td>加热板为 400 ℃ 时测得的压缩量</td>
+</tr>
+<tr>
+<td>压缩应变</td>
+<td>Compressive strain</td>
+<td>ε</td>
+<td>净压缩位移与试样初始厚度的比值</td>
+</tr>
+<tr>
+<td>热态厚度变化（热膨胀）</td>
+<td>Thermal swell</td>
+<td>dS</td>
+<td>规定受热及载荷条件下的热态厚度变化</td>
+</tr>
+<tr>
+<td>冷却后残余厚度变化</td>
+<td>Thermal growth</td>
+<td>dG</td>
+<td>热试验后冷却至室温仍存在的厚度变化</td>
+</tr>
+<tr>
+<td>热传递</td>
+<td>Temperature transfer</td>
+<td>TT</td>
+<td>规定受热过程中的钢背温升</td>
+</tr>
+</tbody></table>
+<p>其中 <strong>dS 与 C400 不能混淆</strong>：前者描述规定受热阶段厚度如何变化，后者描述试样受热后再次受到机械加载时会压缩多少。</p>
+<p>这两份方法标准均未规定适用于所有刹车片的统一压缩量合格上限。具体限值应根据客户或产品技术规范确定。</p>
+<p>英国版 BS ISO 6310:2009 是 ISO 6310:2009 的英国等同采用版本，技术要求一致。</p>
+<h2 id="2-方法-A-与方法-B-有什么区别？"><a href="#2-方法-A-与方法-B-有什么区别？" class="headerlink" title="2. 方法 A 与方法 B 有什么区别？"></a>2. 方法 A 与方法 B 有什么区别？</h2><p>ISO 6310 根据试样及加载方式设置了两种方法。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>方法 A</th>
+<th>方法 B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>典型对象</td>
+<td>摩擦材料试块、商用车制动衬片</td>
+<td>乘用车及轻型卡车液压盘式刹车片总成</td>
+</tr>
+<tr>
+<td>压力定义</td>
+<td>摩擦材料有效接触面积上的压力</td>
+<td>模拟卡钳液压管路压力</td>
+</tr>
+<tr>
+<td>加载工装</td>
+<td>适合试样的压头</td>
+<td>模拟实际卡钳活塞的形状和位置</td>
+</tr>
+<tr>
+<td>主要报告指标</td>
+<td>压缩应变</td>
+<td>压缩量（μm）</td>
+</tr>
+</tbody></table>
+<p>方法 A 的推荐最大接触面压力随试样类型变化，例如商用车盘式制动片为 8 MPa（大尺寸制动片可以采用 5 MPa），商用车鼓式制动片为 5 MPa，常见鼓式制动衬片为 3 MPa。</p>
+<p>方法 B 则模拟实际液压制动系统的活塞加载。</p>
+<p>由于加载方式不同，方法 A 与方法 B 的结果不宜直接比较。</p>
+<h2 id="3-为什么有-10-MPa-和-16-MPa-两种试验压力？"><a href="#3-为什么有-10-MPa-和-16-MPa-两种试验压力？" class="headerlink" title="3. 为什么有 10 MPa 和 16 MPa 两种试验压力？"></a>3. 为什么有 10 MPa 和 16 MPa 两种试验压力？</h2><p>根据标准第 5.3 条和第 7.1.2 条，方法 B 可以选用以下任一最大模拟管路压力：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th align="right">方案一</th>
+<th align="right">方案二</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最大试验压力</td>
+<td align="right">10 MPa（100 bar）</td>
+<td align="right">16 MPa（160 bar）</td>
+</tr>
+<tr>
+<td>初始预载压力</td>
+<td align="right">0.5 MPa（5 bar）</td>
+<td align="right">0.5 MPa（5 bar）</td>
+</tr>
+<tr>
+<td>推荐压力加载速率</td>
+<td align="right">8 MPa/s</td>
+<td align="right">8 MPa/s</td>
+</tr>
+</tbody></table>
+<p>采用恒定加载速率控制时，推荐压力速率为 80 bar/s；采用横梁速度控制时，推荐 15 mm/min。</p>
+<p>标准允许 10 MPa 和 16 MPa，并未规定某一种车型必须选择哪一种压力。实际选择应优先依据客户要求。如果用于内部研发，在无其他约定且设备、试样适用的情况下，可以用 16 MPa 评价较高载荷下的变形，并记录加载经过 10 MPa 时的位移。</p>
+<p>但 16 MPa 试验中的 10 MPa 中间点，不一定等同于独立进行的 10 MPa 最大压力试验结果。不同最大载荷可能改变试样在后续循环中的响应。</p>
+<h3 id="管路压力如何换算成加载力？"><a href="#管路压力如何换算成加载力？" class="headerlink" title="管路压力如何换算成加载力？"></a>管路压力如何换算成加载力？</h3><p>方法 B 中的压力不是整个刹车片摩擦面上的压力，而是模拟卡钳液压压力。</p>
+<ul>
+<li>活塞有效面积 A（mm²）= π × 活塞直径² ÷ 4（以单个圆形活塞为例）</li>
+<li>加载力 F（N）= 管路压力 P（MPa）× 活塞有效面积 A（mm²）</li>
+</ul>
+<p>例如，单活塞直径为 57 mm：</p>
+<table>
+<thead>
+<tr>
+<th>模拟管路压力</th>
+<th align="right">对应加载力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5 bar（预载）</td>
+<td align="right">1.28 kN</td>
+</tr>
+<tr>
+<td>100 bar</td>
+<td align="right">25.52 kN</td>
+</tr>
+<tr>
+<td>160 bar</td>
+<td align="right">40.83 kN</td>
+</tr>
+</tbody></table>
+<p>同样的液压压力下，活塞有效面积越大，所需加载力越大。多活塞系统应考虑实际有效面积及活塞布置。</p>
+<h2 id="4-常温压缩、高温压缩的试验流程"><a href="#4-常温压缩、高温压缩的试验流程" class="headerlink" title="4. 常温压缩、高温压缩的试验流程"></a>4. 常温压缩、高温压缩的试验流程</h2><p>以下以方法 B 为例。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>常温压缩</th>
+<th>高温压缩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>温度条件</td>
+<td>23 ± 5 ℃</td>
+<td>加热板表面 400 ± 10 ℃</td>
+</tr>
+<tr>
+<td>预载压力</td>
+<td>5 bar</td>
+<td>5 bar（热试验初始预载）</td>
+</tr>
+<tr>
+<td>最大管路压力</td>
+<td>100 或 160 bar</td>
+<td>与常温试验相同</td>
+</tr>
+<tr>
+<td>加载循环</td>
+<td>3 次</td>
+<td>2 次</td>
+</tr>
+<tr>
+<td>压缩量最终取值</td>
+<td>第 3 次达到最大压力时的净位移</td>
+<td>第 2 次达到最大压力时的净位移</td>
+</tr>
+</tbody></table>
+<p>一个完整的压缩循环，是从预载荷出发，增加至最大试验压力，再以规定速率卸载回预载荷。</p>
+<h3 id="常温压缩（第-9-2-条）"><a href="#常温压缩（第-9-2-条）" class="headerlink" title="常温压缩（第 9.2 条）"></a>常温压缩（第 9.2 条）</h3><p>试样放到常温压板上，施加 5 bar 预载，保持不超过 5 秒，在预载状态下将位移置零，然后进行 3 次加载与卸载。</p>
+<h3 id="热态厚度变化及热传递（第-9-3-条）"><a href="#热态厚度变化及热传递（第-9-3-条）" class="headerlink" title="热态厚度变化及热传递（第 9.3 条）"></a>热态厚度变化及热传递（第 9.3 条）</h3><p>将加热板预热至 400 ± 10 ℃，至少等待 30 分钟使温度稳定。按规定安装处于室温的活塞工装和试样，施加预载并将位移置零，开始规定的受热过程。</p>
+<h3 id="高温压缩（第-9-4-条）"><a href="#高温压缩（第-9-4-条）" class="headerlink" title="高温压缩（第 9.4 条）"></a>高温压缩（第 9.4 条）</h3><p>受热过程完成后，重新将位移传感器置零，随后采用与常温试验相同的加载参数，进行 2 次机械压缩循环。试验结束后取出试样，按要求冷却至室温，并在需要时测量残余厚度变化。</p>
+<p><strong>400 ℃ 是加热板表面的温度，不是整块刹车片的实际温度，更不是钢背的实际温度。</strong></p>
+<h3 id="压力过程示意"><a href="#压力过程示意" class="headerlink" title="压力过程示意"></a>压力过程示意</h3><p>以 160 bar 最大管路压力和乘用车试样为例：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">常温压缩：5 → 160 → 5 → 160 → 5 → 160 → 5 bar</span><br><span class="line">                   第1次        第2次        第3次</span><br><span class="line"></span><br><span class="line">受热测量：5 bar 预载 → 受热约600秒 → 记录热态厚度变化</span><br><span class="line">                     （受载，不进行160 bar循环）</span><br><span class="line"></span><br><span class="line">高温压缩：重新置零 → 5 → 160 → 5 → 160 → 5 bar</span><br><span class="line">                           第1次        第2次</span><br></pre></td></tr></table></figure>
+
+<p>以上是依据标准流程绘制的理解示意，不是标准原图或设备控制脚本。受热阶段压力的文字解释见下一节。</p>
+<h2 id="5-热膨胀是不是始终在-5-bar-下测量？"><a href="#5-热膨胀是不是始终在-5-bar-下测量？" class="headerlink" title="5. 热膨胀是不是始终在 5 bar 下测量？"></a>5. 热膨胀是不是始终在 5 bar 下测量？</h2><p>热膨胀不是将刹车片完全自由地放在高温环境中测量，而是受载条件下的厚度变化。</p>
+<p>按照 ISO 6310:2009 第 9.3.4～9.3.7 条：</p>
+<ul>
+<li>安装试样后，施加 0.5 MPa（5 bar）预载。</li>
+<li>在该初始状态下将位移传感器置零。</li>
+<li>乘用车刹车片经过 600 ± 10 秒、商用车刹车片经过 900 ± 10 秒的规定受热过程，记录钢背温度和厚度变化。</li>
+</ul>
+<p>从连续试验步骤来看，通常将这一阶段理解为保持受热测量的预载荷，后续高温压缩阶段才加载到 100 或 160 bar。</p>
+<p>需要严谨说明的是，第 9.3.6 和 9.3.7 条使用了“at the test pressure”的表述，没有再次单独写明全程恒定 5 bar。因此，不能把“600 秒全程恒定 5 bar”说成原文的逐字规定。若客户有另行约定，应核对客户程序以及设备的实际压力—时间曲线。</p>
+<h2 id="6-热膨胀取最大值、最小值还是结束值？"><a href="#6-热膨胀取最大值、最小值还是结束值？" class="headerlink" title="6. 热膨胀取最大值、最小值还是结束值？"></a>6. 热膨胀取最大值、最小值还是结束值？</h2><p>标准第 9.3.7 条要求在规定受热时间结束时记录试样厚度变化。附录 A 的示例报告还提供 Max、Min 和 End 三项记录位置。</p>
+<table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Max</td>
+<td>规定受热测量阶段中的最大位移读数</td>
+</tr>
+<tr>
+<td>Min</td>
+<td>规定受热测量阶段中的最小位移读数</td>
+</tr>
+<tr>
+<td>End</td>
+<td>规定受热时间结束时的位移</td>
+</tr>
+</tbody></table>
+<p>对于乘用车刹车片，若只需一个标准规定时刻的 dS 数值，应关注约 600 秒结束时的厚度变化；具体采用 Max、Min 或 End 进行合格判定，仍由客户规范决定。</p>
+<h3 id="热膨胀为什么有时显示负数？"><a href="#热膨胀为什么有时显示负数？" class="headerlink" title="热膨胀为什么有时显示负数？"></a>热膨胀为什么有时显示负数？</h3><p>设备可能将压缩方向定义为正，也可能将厚度增加方向定义为正。</p>
+<table>
+<thead>
+<tr>
+<th>实际厚度变化</th>
+<th align="right">厚度增加为正</th>
+<th align="right">压缩为正</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>增厚 100 μm</td>
+<td align="right">+100 μm</td>
+<td align="right">-100 μm</td>
+</tr>
+<tr>
+<td>减薄 20 μm</td>
+<td align="right">-20 μm</td>
+<td align="right">+20 μm</td>
+</tr>
+</tbody></table>
+<p>假设采用厚度增加为正的约定，过程最小值为 -20 μm，最大值为 +150 μm，约 600 秒时为 +100 μm，那么记录结果为：</p>
+<ul>
+<li>Min = -20 μm</li>
+<li>Max = +150 μm</li>
+<li>End = +100 μm</li>
+</ul>
+<p>如果设备采用压缩为正的约定，同一条曲线的读数整体取反，此时 Min 为 -150 μm、Max 为 +20 μm、End 为 -100 μm。</p>
+<p>所以 <strong>热膨胀不一定是负数，也不能只看 Max 就认定膨胀达到最大</strong>，必须先确认位移方向和报告定义。</p>
+<h2 id="7-刹车片受热为什么会发生厚度变化？"><a href="#7-刹车片受热为什么会发生厚度变化？" class="headerlink" title="7. 刹车片受热为什么会发生厚度变化？"></a>7. 刹车片受热为什么会发生厚度变化？</h2><p>刹车片是由树脂、纤维、填料及其他摩擦组分构成的复合材料。受热时，可能同时发生多个物理或化学过程。</p>
+<table>
+<thead>
+<tr>
+<th>可能的机理</th>
+<th>对厚度的影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>材料本身热膨胀</td>
+<td>通常使厚度增加</td>
+</tr>
+<tr>
+<td>树脂基体刚度下降、受载蠕变</td>
+<td>可能使厚度减小</td>
+</tr>
+<tr>
+<td>残余应力释放</td>
+<td>可能增厚或减薄</td>
+</tr>
+<tr>
+<td>后固化及热降解</td>
+<td>取决于配方、温度及热历史</td>
+</tr>
+<tr>
+<td>有机组分分解、内部气体产生</td>
+<td>某些情况下造成鼓胀或结构损伤</td>
+</tr>
+</tbody></table>
+<p>真实的热态位移曲线是多个因素共同作用的结果。因此，可能持续增厚，也可能先减薄后增厚，或者达到峰值后回落。</p>
+<p>需要注意，树脂类型、橡胶含量、孔隙率和制造热历史均可能影响结果，但仅凭一条位移曲线不能确认哪一种机理占主导。</p>
+<h2 id="8-最终压缩量究竟取哪个值？"><a href="#8-最终压缩量究竟取哪个值？" class="headerlink" title="8. 最终压缩量究竟取哪个值？"></a>8. 最终压缩量究竟取哪个值？</h2><p>标准第 <strong>3.1 条</strong> 在压缩量的定义中，明确将测量与最后一次加载循环达到最大试验压力时的位移联系起来。第 9.2.4 条还要求记录首次及末次循环最大压力下的位移，并记录末次加载过程中若干压力点的数据。</p>
+<p>例如，常温压缩 3 次在选定最大压力下的净位移分别为 120、110、105 μm，则最终 C 为 105 μm，同时保留第一次的 120 μm 及其他要求的记录。</p>
+<p>高温试验同理，最终 C400 对应第 2 次循环达到最大试验压力时的净位移。第一次高温循环的数据也可按附录 A 的示例报告保留。</p>
+<p>还要扣除设备自身变形（第 10 条）：</p>
+<p><strong>试样净位移 = 设备测得的总位移 − 相应载荷下设备自身变形</strong></p>
+<p>例如，总位移为 135 μm，设备自身变形为 15 μm，则试样净位移为 120 μm。</p>
+<p>为什么常温三次、高温两次？重复加载有助于观察初次接触、贴合、不可恢复变形与后续循环响应的差异；高温持续时间也会影响材料状态。不过，这只是合理的工程解释，标准规定了循环次数，并未专门说明为什么设置为三次和两次。</p>
+<h2 id="9-热传递与冷却后残余变形"><a href="#9-热传递与冷却后残余变形" class="headerlink" title="9. 热传递与冷却后残余变形"></a>9. 热传递与冷却后残余变形</h2><p>热传递指标计算为：</p>
+<p><strong>TT = 钢背最终温度 T3 − 钢背初始温度 T2</strong></p>
+<p>例如，钢背初始温度为 23 ℃，规定受热时间结束时为 125 ℃，则温升 TT 为 102 ℃。</p>
+<p>它说明钢背在规定试验条件下升温多少，并不等同于摩擦材料的热导率。</p>
+<p>假设刹车片在预载下初始厚度为 15.000 mm，热态测量结束时为 15.150 mm，则 dS 对应厚度增加 150 μm。完成热压缩、卸载并冷却后，如果按相同厚度测量基准测得 15.030 mm，则残余厚度变化 dG 为增加 30 μm。</p>
+<p><strong>热态厚度变化、冷却后残余厚度变化与高温加载产生的压缩量，分别描述不同阶段的变形，不能直接相互替代。</strong></p>
+<h2 id="10-LINK-压缩量试验设备"><a href="#10-LINK-压缩量试验设备" class="headerlink" title="10. LINK 压缩量试验设备"></a>10. LINK 压缩量试验设备</h2><p>美国 LINK Engineering 的 Model 1620 系列是专门用于评价摩擦材料压缩性能的试验设备，包括气动版本 Model 1620 和液压版本 Model 1620-H。</p>
+<p>其中 1620H 能够支持 ISO 6310 和 SAE J2468 等试验方法。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>设备特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加载方式</td>
+<td>液压（1620H）</td>
+</tr>
+<tr>
+<td>最大加载能力</td>
+<td>官网列出 60 kN 或 94 kN 配置</td>
+</tr>
+<tr>
+<td>位移分辨率</td>
+<td>Model 1620 系列产品资料列出 0.1 μm</td>
+</tr>
+<tr>
+<td>加热温度范围</td>
+<td>常温至 600 ℃</td>
+</tr>
+<tr>
+<td>控制方式</td>
+<td>力、模拟制动管路压力或摩擦面压力等</td>
+</tr>
+<tr>
+<td>软件</td>
+<td>ProLINK</td>
+</tr>
+<tr>
+<td>相关试验</td>
+<td>常温压缩、高温压缩、热膨胀及蠕变</td>
+</tr>
+</tbody></table>
+<p>设备型号与具体配置会影响行程、最低预载能力及加载控制性能。厂商不同版本资料中的部分参数有所区别，采购或比对设备时应以具体配置规格为准；位移分辨率也不等于整套设备的测量准确度。</p>
+<p>Model 1620 系列产品资料还表明，设备具备校准工装和高精度位移传感器。通过 ProLINK 可以进行试验控制、数据采集、分析和报告输出。</p>
+<h2 id="11-压缩量与实际制动性能有什么关系？"><a href="#11-压缩量与实际制动性能有什么关系？" class="headerlink" title="11. 压缩量与实际制动性能有什么关系？"></a>11. 压缩量与实际制动性能有什么关系？</h2><ul>
+<li><strong>需液量：</strong> 在相同制动器结构、压力等条件下，刹车片压缩变形越大，活塞为补偿变形所需的液压位移通常越大。</li>
+<li><strong>制动响应：</strong> 过大的压缩变形可能影响建压过程和踏板行程，但还取决于系统结构和控制策略。</li>
+<li><strong>拖滞：</strong> 较大的热态增厚可能在间隙不足时增加残余接触风险，但回位能力、密封圈及制动器温度也有重要影响。</li>
+<li><strong>NVH：</strong> 压缩响应与接触刚度等特性有关，可能影响噪声与振动，但不能单独预测刹车尖叫。</li>
+</ul>
+<p>压缩量并非简单地越小越好。还需要结合摩擦系数、磨损、热性能、强度以及 NVH 等指标综合评价。</p>
+<h2 id="12-实验室试验注意事项"><a href="#12-实验室试验注意事项" class="headerlink" title="12. 实验室试验注意事项"></a>12. 实验室试验注意事项</h2><ol>
+<li>正确选择方法 A 或 B，以及适用的压力定义。</li>
+<li>固定活塞工装尺寸、加载位置及最大压力，不同批次采用一致条件。</li>
+<li>记录是否保留消音片、胶层等附加结构，评价摩擦材料本身时尤其需要注意。</li>
+<li>确认高温阶段的加载压力、温度与位移零点。</li>
+<li>完成设备校准及弹性变形补偿。</li>
+<li>ISO 6310 建议常温至少测量 5 个样品、高温至少测量 3 个；GB/T 22311 将两项最少试样数量规定为要求。</li>
+<li>报告中明确试验压力、方法、试样状态、厚度、活塞尺寸及相应结果。</li>
+</ol>
+<h2 id="13-ISO-6310-2009-与-GB-T-22311-2023-的区别"><a href="#13-ISO-6310-2009-与-GB-T-22311-2023-的区别" class="headerlink" title="13. ISO 6310:2009 与 GB/T 22311-2023 的区别"></a>13. ISO 6310:2009 与 GB/T 22311-2023 的区别</h2><p>GB/T 22311-2023《道路车辆 制动衬片 压缩应变试验方法》于 2023 年 12 月 28 日发布、2024 年 7 月 1 日实施，替代 GB/T 22311-2008。</p>
+<p>直接对照两份标准可以发现：主要试验参数一致，但部分要求的表述、制样以及热膨胀的记录方式不同，不能简单认为两份标准完全等同。</p>
+<h3 id="主要试验参数（方法-B）"><a href="#主要试验参数（方法-B）" class="headerlink" title="主要试验参数（方法 B）"></a>主要试验参数（方法 B）</h3><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>ISO 6310:2009</th>
+<th>GB/T 22311-2023</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始预载压力</td>
+<td>0.5 MPa（5 bar）</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>最大模拟液压管路压力</td>
+<td>10 或 16 MPa</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>恒定压力加载速率</td>
+<td>推荐 8 MPa/s</td>
+<td>规定 8 MPa/s</td>
+</tr>
+<tr>
+<td>横梁速度控制</td>
+<td>推荐 15 mm/min</td>
+<td>规定 15 mm/min</td>
+</tr>
+<tr>
+<td>常温试验温度</td>
+<td>23 ± 5 ℃</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>加热板温度</td>
+<td>400 ± 10 ℃</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>常温／热压缩循环</td>
+<td>3 次／2 次</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>乘用车／商用车受热测量时间</td>
+<td>600 ± 10 s／900 ± 10 s</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>最终压缩量</td>
+<td>最后一次加载循环达到最大压力时的净位移</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>设备挠度补偿</td>
+<td>从总位移中扣除设备自身的变形</td>
+<td>相同</td>
+</tr>
+</tbody></table>
+<h3 id="容易影响实验室执行的差异"><a href="#容易影响实验室执行的差异" class="headerlink" title="容易影响实验室执行的差异"></a>容易影响实验室执行的差异</h3><table>
+<thead>
+<tr>
+<th>条款</th>
+<th>ISO 6310:2009</th>
+<th>GB/T 22311-2023</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 2 章</td>
+<td>引用 ISO 611</td>
+<td>引用 GB/T 5620</td>
+</tr>
+<tr>
+<td>3.3 净位移定义</td>
+<td>将试样净位移明确为总位移扣除设备变形</td>
+<td>对净挠度作一般性定义；第 10 章仍要求进行设备变形补偿</td>
+</tr>
+<tr>
+<td>3.8 热胀量 dS</td>
+<td>单独定义</td>
+<td>没有相应独立术语定义</td>
+</tr>
+<tr>
+<td>表 1</td>
+<td>列出 C400、dS、TT 及对应信息</td>
+<td>未在表 1 单列这三个符号；正文仍有热压缩和热传导的定义</td>
+</tr>
+<tr>
+<td>5.2 方法 A 试样</td>
+<td>试样表面宜平整且平行</td>
+<td>规定试样表面为平面，未再次明确平行</td>
+</tr>
+<tr>
+<td>6.4 / 6d</td>
+<td>压缩力测量装置精度为满量程 1%</td>
+<td>表述为施加压力装置精度为满量程 1%</td>
+</tr>
+<tr>
+<td>6.8 / 6h 热电偶</td>
+<td>用于测量压板温度，位于压板试验面下方 3 mm</td>
+<td>表述为测量背板温度，嵌入背板表面下方 3 mm</td>
+</tr>
+<tr>
+<td>7.1.1 / 7.1.2</td>
+<td>加载速率等使用推荐性措辞</td>
+<td>表述为相应的试验参数</td>
+</tr>
+<tr>
+<td>8.1</td>
+<td>建议常温至少 5 个、高温至少 3 个样品</td>
+<td>要求常温至少 5 个、高温至少 3 个样品</td>
+</tr>
+<tr>
+<td>8.2</td>
+<td>试样平整度、表面粗糙度宜与生产件一致</td>
+<td>应与正常生产产品一致</td>
+</tr>
+<tr>
+<td>8.3</td>
+<td>测摩擦材料性能时，建议去除消音片、橡胶涂层等背面附加材料，并报告</td>
+<td>试验前应去除背板上的消音片，并报告</td>
+</tr>
+<tr>
+<td>8.4</td>
+<td>在 23 ± 5 ℃、50 ± 10% RH 环境中调节至稳定，未明确时长</td>
+<td>同样的温湿度条件，明确要求放置 24 h 并记录</td>
+</tr>
+<tr>
+<td>9.2.4</td>
+<td>有计算机数据采集条件时，推荐连续记录位移与压力／载荷</td>
+<td>有计算机采集时，要求记录连续关系</td>
+</tr>
+<tr>
+<td>第 11 章</td>
+<td>参考试样举例包含 Jurid、LINK</td>
+<td>将示例改为通用测力计、标准标定弹簧；参考数值基本相同</td>
+</tr>
+<tr>
+<td>第 12 章及附录 A</td>
+<td>报告要求包含衬片标识名称或编号及批次；示例报告中有热膨胀 Max、Min、End</td>
+<td>报告措辞有所调整，附录 A 删除热膨胀 Max、Min、End 输入栏</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>热电偶位置的上述差异是两份标准第 6 章原文的表述差异。不能因此就改变设备结构：两份标准的第 9.3.1 条都规定在钢背活塞区域中心、避开孔洞的位置安装热电偶。实施时应明确区分加热板控温测点与钢背温升测点，结合客户规范和设备技术文件确认。</p>
+</blockquote>
+<h3 id="国标是否取消了热膨胀试验？"><a href="#国标是否取消了热膨胀试验？" class="headerlink" title="国标是否取消了热膨胀试验？"></a>国标是否取消了热膨胀试验？</h3><p>没有。GB/T 22311-2023 的第 9.3.7 条仍然要求在规定受热时间结束时记录试样厚度变化。它省略了 ISO 第 3.8 条中的独立热胀量 dS 定义、表 1 中的 dS 项目以及附录 A 中的 Max、Min、End 报告栏。</p>
+<p>因此，按国标进行研发试验时仍可保留完整的热膨胀曲线和 Max、Min、End 结果，便于分析；两份标准都没有把这三个数值规定为统一的合格限值。</p>
+<h2 id="14-压缩率与热膨胀率如何计算？"><a href="#14-压缩率与热膨胀率如何计算？" class="headerlink" title="14. 压缩率与热膨胀率如何计算？"></a>14. 压缩率与热膨胀率如何计算？</h2><p>首先区分<strong>位移量（μm）</strong>与<strong>相对厚度变化（%）</strong>。</p>
+<h3 id="热压缩率（百分比）"><a href="#热压缩率（百分比）" class="headerlink" title="热压缩率（百分比）"></a>热压缩率（百分比）</h3><p>两份标准的第 3.2 条及表 1 都规定了压缩应变的基本关系。ISO 表 1 脚注 i、GB/T 表 1 脚注 g 将 D/d 用于方法 A。</p>
+<p>公式：</p>
+<p><strong>热压缩率（%）= 高温净压缩位移（μm）÷ [初始摩擦材料厚度（mm）× 1000] × 100</strong></p>
+<p>其中，热压缩位移取最后一次高温加载循环达到选定最大试验压力时的净位移，已扣除设备自身变形。</p>
+<p>方法 B 默认按第 5.3 条报告压缩量（μm），而不是百分比。如果客户或企业内部要求额外计算摩擦材料压缩率，可以约定使用初始摩擦材料厚度为分母。两份标准的第 9.1.3 条均要求盘式制动片记录扣除钢背后的摩擦材料厚度，但这并不意味着标准规定方法 B 必须报告压缩率。</p>
+<p>举例：初始摩擦材料厚度 12 mm，高温净压缩量 180 μm：</p>
+<p>180 ÷ (12 × 1000) × 100% = **1.500%**。</p>
+<h3 id="热膨胀率（百分比）"><a href="#热膨胀率（百分比）" class="headerlink" title="热膨胀率（百分比）"></a>热膨胀率（百分比）</h3><p>ISO 6310:2009 和 GB/T 22311-2023 均未明确规定热膨胀率（%）的计算公式。若试验规范要求报告百分比，可以约定以下相对厚度变化计算方式：</p>
+<p><strong>热膨胀率（%）= 热态厚度变化（μm）÷ [约定初始厚度（mm）× 1000] × 100</strong></p>
+<p>分子应明确取哪个热态位移，例如规定受热时间结束时的厚度变化 End。分母应注明是总成初始厚度、初始摩擦材料厚度，还是客户另行规定的基准；不能混用。热态变化须统一换算为“增厚为正、减薄为负”。</p>
+<p>举例：初始总成厚度为 15 mm，受热结束增厚 150 μm：</p>
+<p>150 ÷ (15 × 1000) × 100% = **1.000%**。</p>
+<p>如果设备的原始位移以压缩方向为正，则膨胀可能显示为负数。计算前需要按实际位移方向转换，不能只凭正负号判断物理状态。</p>
+<h3 id="为什么分母不能混用？"><a href="#为什么分母不能混用？" class="headerlink" title="为什么分母不能混用？"></a>为什么分母不能混用？</h3><p>假设一块刹车片总成厚度为 17 mm，钢背厚度为 5 mm，摩擦材料厚度为 12 mm。</p>
+<table>
+<thead>
+<tr>
+<th>指标（示例）</th>
+<th align="right">位移</th>
+<th align="right">以摩擦材料厚度 12 mm 为基准</th>
+<th align="right">以总成厚度 17 mm 为基准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>常温压缩率</td>
+<td align="right">120 μm</td>
+<td align="right">1.000%</td>
+<td align="right">0.706%</td>
+</tr>
+<tr>
+<td>热压缩率</td>
+<td align="right">180 μm</td>
+<td align="right">1.500%</td>
+<td align="right">1.059%</td>
+</tr>
+<tr>
+<td>热膨胀率</td>
+<td align="right">150 μm</td>
+<td align="right">1.250%</td>
+<td align="right">0.882%</td>
+</tr>
+</tbody></table>
+<p>这说明即使位移完全相同，选择不同厚度作为基准，也会得到不同的百分比。建议报告同时保留原始位移和计算所用分母，使结果可追溯。</p>
+<h2 id="15-在线计算器：热压缩率与热膨胀率"><a href="#15-在线计算器：热压缩率与热膨胀率" class="headerlink" title="15. 在线计算器：热压缩率与热膨胀率"></a>15. 在线计算器：热压缩率与热膨胀率</h2><p>输入初始厚度（mm）和净位移（μm），结果将自动更新。初始厚度必须大于零；热膨胀位移可以是负值。示例数值可直接替换。</p>
+<!-- ISO 6310 online calculator start -->
+
+<div id="brake-strain-calculator" class="brake-strain-calculator">
+<style>
+#brake-strain-calculator{--bc-line:rgba(125,125,125,.30);--bc-accent:#16815c;--bc-muted:rgba(125,125,125,.10);border:1px solid var(--bc-line);border-radius:12px;padding:18px;margin:1.4em 0;font-family:inherit;line-height:1.6;box-sizing:border-box}
+#brake-strain-calculator *{box-sizing:border-box}
+#brake-strain-calculator .bc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}
+#brake-strain-calculator .bc-panel{border:1px solid var(--bc-line);border-radius:9px;padding:15px;min-width:0}
+#brake-strain-calculator .bc-heading{font-size:1.12em;font-weight:700;margin:0 0 12px}
+#brake-strain-calculator .bc-label{display:block;font-size:.9em;margin:12px 0 5px}
+#brake-strain-calculator .bc-input{display:block;width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid var(--bc-line);border-radius:6px;background:transparent;color:inherit;font:inherit}
+#brake-strain-calculator select.bc-input option{color:#222;background:#fff}
+#brake-strain-calculator .bc-result{background:var(--bc-muted);margin-top:16px;padding:11px 13px;border-radius:7px}
+#brake-strain-calculator .bc-result output{display:block;font-size:1.8em;line-height:1.35;font-weight:700;font-variant-numeric:tabular-nums;color:var(--bc-accent)}
+#brake-strain-calculator .bc-detail{font-size:.83em;overflow-wrap:anywhere;margin-top:5px}
+#brake-strain-calculator .bc-note{font-size:.83em;margin:10px 0 0}
+#brake-strain-calculator .bc-button{border:1px solid var(--bc-line);border-radius:6px;background:transparent;color:inherit;padding:8px 12px;font:inherit;cursor:pointer;margin-top:14px}
+#brake-strain-calculator input:focus,#brake-strain-calculator select:focus,#brake-strain-calculator button:focus{outline:2px solid var(--bc-accent);outline-offset:2px}
+</style>
+<div class="bc-grid">
+<section class="bc-panel">
+<div class="bc-heading">热压缩率</div>
+<label class="bc-label" for="bc-compression-thickness">初始摩擦材料厚度（mm）</label>
+<input id="bc-compression-thickness" class="bc-input" type="number" inputmode="decimal" step="any" min="0" value="12">
+<label class="bc-label" for="bc-compression-displacement">高温净压缩量（μm，取压缩量的非负大小）</label>
+<input id="bc-compression-displacement" class="bc-input" type="number" inputmode="decimal" step="any" min="0" value="180">
+<div class="bc-result"><span>热压缩率</span><output id="bc-compression-result" aria-live="polite" for="bc-compression-thickness bc-compression-displacement">1.500%</output><div id="bc-compression-detail" class="bc-detail">180 ÷ (12 × 1000) × 100</div></div>
+<p class="bc-note">方法 B 若额外报告百分比，须注明厚度基准；标准默认报告 μm。</p>
+</section>
+<section class="bc-panel">
+<div class="bc-heading">热膨胀率</div>
+<label class="bc-label" for="bc-expansion-basis">厚度基准</label>
+<select id="bc-expansion-basis" class="bc-input"><option value="总成初始厚度" selected>总成初始厚度</option><option value="初始摩擦材料厚度">初始摩擦材料厚度</option><option value="其他约定厚度">其他约定厚度</option></select>
+<label class="bc-label" for="bc-expansion-thickness">约定初始厚度（mm）</label>
+<input id="bc-expansion-thickness" class="bc-input" type="number" inputmode="decimal" step="any" min="0" value="15">
+<label class="bc-label" for="bc-expansion-displacement">热态厚度变化（μm，增厚为正）</label>
+<input id="bc-expansion-displacement" class="bc-input" type="number" inputmode="decimal" step="any" value="150">
+<div class="bc-result"><span>热膨胀率</span><output id="bc-expansion-result" aria-live="polite" for="bc-expansion-basis bc-expansion-thickness bc-expansion-displacement">1.000%</output><div id="bc-expansion-detail" class="bc-detail">150 ÷ (15 × 1000) × 100；总成初始厚度</div></div>
+<p class="bc-note">选择基准后，请输入对应实际厚度；本百分比公式为约定的工程计算。</p>
+</section>
+</div>
+<button id="bc-reset" class="bc-button" type="button">恢复示例值</button>
+<noscript><p class="bc-note">当前未启用 JavaScript。请使用上方公式手动计算。</p></noscript>
+</div>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('brake-strain-calculator');
+  if (!root) return;
+  function field(id) { return root.querySelector('#' + id); }
+  function amount(id) {
+    var value = field(id).value.trim();
+    return value === '' ? NaN : Number(value);
+  }
+  function percentage(displacementUm, thicknessMm) {
+    return displacementUm / thicknessMm / 10;
+  }
+  function draw(thickness, displacement, result, detail, allowNegative, basis) {
+    var t = amount(thickness), d = amount(displacement);
+    var out = field(result), hint = field(detail);
+    if (!Number.isFinite(t) || t <= 0 || !Number.isFinite(d) || (!allowNegative && d < 0)) {
+      out.textContent = '—';
+      hint.textContent = '请输入有效数值，厚度必须大于 0' + (allowNegative ? '。' : '，压缩量不得小于 0。');
+      return;
+    }
+    var p = percentage(d, t);
+    if (!Number.isFinite(p)) {
+      out.textContent = '—';
+      hint.textContent = '数值超出可计算范围。';
+      return;
+    }
+    var rounded = p.toFixed(3);
+    out.textContent = (rounded === '-0.000' ? '0.000' : rounded) + '%';
+    hint.textContent = d + ' ÷ (' + t + ' × 1000) × 100' + (basis ? '；' + basis : '');
+  }
+  function update() {
+    draw('bc-compression-thickness', 'bc-compression-displacement', 'bc-compression-result', 'bc-compression-detail', false, '');
+    draw('bc-expansion-thickness', 'bc-expansion-displacement', 'bc-expansion-result', 'bc-expansion-detail', true, field('bc-expansion-basis').value);
+  }
+  ['bc-compression-thickness','bc-compression-displacement','bc-expansion-thickness','bc-expansion-displacement','bc-expansion-basis'].forEach(function(id) {
+    field(id).addEventListener('input', update);
+    field(id).addEventListener('change', update);
+  });
+  field('bc-reset').addEventListener('click', function() {
+    field('bc-compression-thickness').value = '12';
+    field('bc-compression-displacement').value = '180';
+    field('bc-expansion-thickness').value = '15';
+    field('bc-expansion-displacement').value = '150';
+    field('bc-expansion-basis').value = '总成初始厚度';
+    update();
+  });
+  update();
+})();
+</script>
+
+<!-- ISO 6310 online calculator end -->
+
+<blockquote>
+<p>计算器在允许 HTML 和 JavaScript 的博客页面中运行。普通 Markdown 阅读器可能只显示文字或示例值，可用配套独立 HTML 文件离线计算。</p>
+</blockquote>
+<h2 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h2><p>理解 ISO 6310，可以将试验分成三个核心阶段：</p>
+<ul>
+<li><strong>常温压缩：</strong> 测量常温下受机械载荷的变形，3 次循环。</li>
+<li><strong>热态厚度变化：</strong> 测量规定受热及受载过程中的厚度变化，乘用车的规定时间为 600 ± 10 秒。</li>
+<li><strong>高温压缩：</strong> 受热完成后重新置零，进行 2 次机械加载循环。</li>
+</ul>
+<p>压缩量主要回答“受力后减少多少厚度”，热膨胀主要回答“受热和载荷共同作用时厚度发生怎样的变化”。</p>
+<h2 id="参考资料"><a href="#参考资料" class="headerlink" title="参考资料"></a>参考资料</h2><ol>
+<li><a target="_blank" rel="noopener" href="https://www.iso.org/standard/46271.html">ISO 6310:2009 — Road vehicles — Brake linings — Compressive strain test methods</a>，第三版，2009 年 7 月。重点参考第 3、5、7、8、9、10、12 条及附录 A。</li>
+<li>BS ISO 6310:2009，英国等同采用版。</li>
+<li><a target="_blank" rel="noopener" href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=A229E1C1F06626730EAC77C96D2DF7C2">GB/T 22311-2023《道路车辆 制动衬片 压缩应变试验方法》</a>，重点对照第 3、4、5、6、7、8、9、10、11、12 章与附录 A。</li>
+<li><a target="_blank" rel="noopener" href="https://www.linkeng.com/product/model-1620h-compressibility-machine/">LINK Engineering — Model 1620H Compressibility Machine</a>。</li>
+<li><a target="_blank" rel="noopener" href="https://www.linkeng.com/wp-content/uploads/2020/02/M-1620-Compressibility-Machine.pdf">LINK Engineering — Model 1620 系列设备产品资料（PDF）</a>。</li>
+</ol>
+<blockquote>
+<p>本文为通俗的技术科普和工程解读，示例数字、示意曲线及试验选择建议不属于标准统一合格限值。正式试验应以标准原文、客户规范和经过验证的设备操作程序为准。</p>
+</blockquote>
+
+    </div>
+</article>
+            </div>
+            <div class="aside">
+    
+        <div class="box widget">
+    <div class="introduction">
+        <p><img src="/images/avatar.jpg" alt="head-sculpture" /></p>
+        <p class="name">
+            
+        </p>
+        <p class="slogan">博闻强识而让    敦善行而不怠</p>
+    </div>
+</div>
+    
+        
+<div class="box widget">
+    <div class="title">最新</div>
+    <ul class="item-box">
+        
+            
+                <li><a href="/2026/12/25/iso-6310-gbt-22311-compressibility-v3/">刹车片压缩量与热膨胀：ISO 6310 和 GB/T 22311 对比及在线计算</a></li>
+            
+        
+            
+                <li><a href="/2026/07/27/Office2003/">Microsoft Office 2003简体中文企业用专业版 （SP3补丁包及2007兼容包）</a></li>
+            
+        
+            
+                <li><a href="/2026/07/26/a4-letter-envelope-size-comparison/">letter</a></li>
+            
+        
+            
+                <li><a href="/2026/07/05/%E5%B8%B8%E8%AF%862/">常识2</a></li>
+            
+        
+            
+                <li><a href="/2026/06/13/1.%20%E5%BA%95%E6%96%99%E6%9E%84%E6%88%90%E5%A6%82%E4%BD%95%E7%9B%B4%E6%8E%A5%E5%BD%B1%E5%93%8D%E6%91%A9%E6%93%A6%E7%B3%BB%E6%95%B0_%E5%89%AF%E6%9C%AC/">动能回收：单踏板 vs CRBS</a></li>
+            
+        
+            
+                <li><a href="/2026/06/12/%E6%B6%88%E9%9F%B3%E7%89%87%E6%BB%91%E7%A7%BB/">消音片滑移</a></li>
+            
+        
+            
+                <li><a href="/2026/06/12/%E7%BC%A9%E5%86%99/">bp shim clip</a></li>
+            
+        
+            
+                <li><a href="/2026/06/12/%E5%88%B9%E8%BD%A6%E7%89%87%E5%88%9A%E8%83%8C%E9%95%80%E9%94%8C%E5%A4%84%E7%90%86/">刹车片刚背镀锌处理</a></li>
+            
+        
+    </ul>
+</div>
+
+    
+        
+    <div class="box widget">
+        <div class="title">分类</div>
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/Arch/">Arch</a><span class="category-list-count">31</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/Arch/Autocad/">Autocad</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Arch/wiki/">wiki</a><span class="category-list-count">3</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/Brake-Squeal-Groan/">Brake Squeal/Groan</a><span class="category-list-count">5</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/FUCK%E7%BD%91%E8%AF%BE/">FUCK网课</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Office/">Office</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/brake/">brake</a><span class="category-list-count">42</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/brake/Tesla/">Tesla</a><span class="category-list-count">1</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/test/">test</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%A5%87%E6%B7%AB/">奇淫</a><span class="category-list-count">5</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%A5%87%E6%B7%AB/Windows/">Windows</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%A5%87%E6%B7%AB/office/">office</a><span class="category-list-count">3</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AE%89%E5%85%A8/">安全</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%B8%B8%E8%AF%86/">常识</a><span class="category-list-count">6</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%96%87%E7%8C%AE%E6%9C%9F%E5%88%8A/">文献期刊</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%9E%8E%E5%86%99/">瞎写</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%A4%BE%E4%BC%9A/">社会</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%AC%94%E8%AE%B0/">笔记</a><span class="category-list-count">9</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%BD%91%E5%B7%A5/">网工</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%F0%9F%8F%84/">🏄</a><span class="category-list-count">4</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/%F0%9F%8F%84/%E7%9E%8E%E5%86%99/">瞎写</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%F0%9F%8F%84/%E7%9E%8E%E8%BD%AC/">瞎转</a><span class="category-list-count">3</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/%EF%A3%BF/"></a><span class="category-list-count">7</span></li></ul>
+    </div>
+
+    
+        
+  <div class="box widget">
+    <div class="title">归档</div>
+    <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">2026-12</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">2026-07</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/06/">2026-06</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">2026-05</a><span class="archive-list-count">24</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">2026-04</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/12/">2024-12</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/05/">2023-05</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/04/">2023-04</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/02/">2023-02</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/12/">2022-12</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/05/">2022-05</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/04/">2022-04</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/02/">2022-02</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/01/">2022-01</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/12/">2021-12</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/11/">2021-11</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/10/">2021-10</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/09/">2021-09</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/02/">2021-02</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/12/">2020-12</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/10/">2020-10</a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/07/">2020-07</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/02/">2020-02</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">2019-04</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/02/">2019-02</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/05/">2018-05</a><span class="archive-list-count">1</span></li></ul>
+  </div>
+
+    
+        
+    <div class="box widget">
+        <div class="title">标签</div>
+        <div class="item-box cloud-label">
+            <a href="/tags/hexo/" style="font-size: 20px;">hexo</a> <a href="/tags/%E5%8E%8B%E7%BC%A9%E9%87%8F/" style="font-size: 10px;">压缩量</a> <a href="/tags/%E7%83%AD%E8%86%A8%E8%83%80/" style="font-size: 10px;">热膨胀</a> <a href="/tags/%E7%9E%8E%E5%86%99/" style="font-size: 20px;">瞎写</a>
+        </div>
+    </div>
+
+    
+</div>
+        </section>
+        <footer class="footer">
+    <div class="global-width footer-box">
+        <div class="copyright">
+            <span>Copyright &copy; 2019</span>
+            <span class="dotted">|</span>
+            <span>Powered by <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a></span>
+            <span class="dotted">|</span>
+            <span>Theme by <a href="javascript:">Loren</a></span>
+            <span class="dotted">|</span>
+            <span><a target="_blank" rel="noopener" href="http://www.beian.miit.gov.cn">浙ICP备18016660号-1</a></span>
+        </div>
+    </div>
+</footer>
+    </div>
+
+<script>
+    hljs.initHighlightingOnLoad();
+</script>
+</body>
+</html>
