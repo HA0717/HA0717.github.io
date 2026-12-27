@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+
+
+
+
+    <meta name="keywords" content=""/>
+
+
+
+    <meta name="description" content="
+​       
+　　
+盘式制动器力矩适用范围　液压盘式制动器、单轮惯性台架与 AK Master 试验复核。力矩和减速度均取大小。鼓式制动器需另按相应的制动效能公式计算。
+
+制动力矩 = 摩擦系数 × 内外片压紧力大小之和 × 有效制动半径。
+出处　StopTech《The Physics..."/>
+
+
+<meta name="Robots" content="all">
+
+
+    <title>haha | 8*</title>
+
+
+<link rel="icon" href="/images/favicon.ico">
+
+<link rel="stylesheet" href="/css/font-awesome.min.css">
+
+
+<link rel="stylesheet" href="/css/atom-one-dark.css">
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+<script src="/js/highlight.min.js"></script>
+
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+
+<script defer src="/mathjax/tex-svg-full.js"></script>
+<meta name="generator" content="Hexo 5.2.0"></head>
+<body>
+    <div class="main-container">
+        <header class="header">
+    <div class="global-width">
+        <nav class="nav-box">
+            
+                <a class="nav-item" href="/"
+                
+                >首页</a>
+            
+                <a class="nav-item" href="/resume"
+                
+                >网站</a>
+            
+                <a class="nav-item" href="/IELTS"
+                
+                >Verba</a>
+            
+                <a class="nav-item" href="/ziliao"
+                
+                >资料</a>
+            
+                <a class="nav-item" href="/movies"
+                
+                >电影</a>
+            
+                <a class="nav-item" href="/curve"
+                
+                >曲线</a>
+            
+                <a class="nav-item" href="/calu"
+                
+                >kg</a>
+            
+                <a class="nav-item" href="/10086"
+                
+                >拾像</a>
+            
+        </nav>
+    </div>
+</header>
+
+        <section class="content global-width">
+            <div class="main">
+                <article class="box post">
+    <div class="post-title align-center detail-title">8*</div>
+    <div class="post-meta align-center">
+        
+        <i class="fa fa-calendar"></i> <time>2026-12-27</time>
+        <span class="dotted">|</span>
+        <i class="fa fa-user"></i> 
+        
+            
+                <span class="dotted">|</span>
+                <i class="fa fa-folder-open-o"></i>
+                <a class="category-link" href="/categories/brake/">brake</a>
+
+                
+
+            
+            
+        
+    </div>
+
+    <div class="post-content">
+        <hr>
+<p>​       </p>
+<p>　　<a id="more"></a></p>
+<h1 id="盘式制动器力矩"><a href="#盘式制动器力矩" class="headerlink" title="盘式制动器力矩"></a>盘式制动器力矩</h1><p><strong>适用范围</strong>　液压盘式制动器、单轮惯性台架与 AK Master 试验复核。力矩和减速度均取大小。鼓式制动器需另按相应的制动效能公式计算。</p>
+<blockquote>
+<p><strong>制动力矩 = 摩擦系数 × 内外片压紧力大小之和 × 有效制动半径。</strong></p>
+<p><strong>出处</strong>　<a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech《The Physics of Braking Systems》</a> 的 The Brake Pads 与 The Rotor 两节。将摩擦力和力矩两式联立，假设两侧采用相同的摩擦系数和有效半径。</p>
+<p>夹紧力若指单侧压紧力，且两侧受力相等，计算时需乘 2。已经给出两侧压紧力大小之和时，直接代入。</p>
+</blockquote>
+<p><strong>如何查阅</strong>　点击公式下方或表格末列的来源可查阅相应资料。“原式”表示只统一了符号。“推导”表示由引用的基础关系联立、移项或换算单位得到。“算例”使用本文给定的输入值。文中的 GTR 24 均指 UN GTR No.24 第二次修正案。</p>
+<h2 id="1-公式速查"><a href="#1-公式速查" class="headerlink" title="1. 公式速查"></a>1. 公式速查</h2><table>
+<thead>
+<tr>
+<th>计算目标</th>
+<th>公式</th>
+<th>使用条件</th>
+<th>公式来源与出处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已知两侧总压紧力求力矩</td>
+<td>$T=\mu F_\Sigma R_b$</td>
+<td>力用 N，半径用 m</td>
+<td><a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech，The Brake Pads、The Rotor</a>，两式联立</td>
+</tr>
+<tr>
+<td>已知单侧压紧力求力矩</td>
+<td>$T=2\mu F_1R_b$</td>
+<td>两侧受力相等</td>
+<td><a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech，The Caliper Part II 至 The Rotor</a>，代入两侧总力</td>
+</tr>
+<tr>
+<td>计算系数</td>
+<td>$K_\mu=10/(2A r_b\eta)$</td>
+<td>bar、cm²、cm、N·m</td>
+<td><a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4 式 1</a> 的力学关系与 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST 附录 B.8</a>，本文换算</td>
+</tr>
+<tr>
+<td>表观摩擦系数</td>
+<td>$\mu=TK_\mu/(P-P_0)$</td>
+<td>管路压力高于起效压力，单位 bar</td>
+<td><a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4 式 1</a>，按本文单位及系数改写</td>
+</tr>
+<tr>
+<td>已知油压求力矩</td>
+<td>$T=\mu(P-P_0)/K_\mu$</td>
+<td>压力用 bar，力矩用 N·m</td>
+<td><a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4 式 1</a>，解出力矩</td>
+</tr>
+<tr>
+<td>已知目标力矩求油压</td>
+<td>$P=P_0+TK_\mu/\mu$</td>
+<td>摩擦系数为正</td>
+<td><a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4 式 1</a>，解出管路压力</td>
+</tr>
+<tr>
+<td>单轮名义惯量</td>
+<td>$I_n=M\beta R_t^2/2$</td>
+<td>同轴左右轮均分，质量用 kg</td>
+<td><a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=54">GTR 24 §8.1(c)、(f)，式 8.1a/b、8.3</a>，联立</td>
+</tr>
+<tr>
+<td>台架等效减速度</td>
+<td>$a=T_{\mathrm{net}}R_t/I$</td>
+<td>滚动半径用 m，惯量用 kg·m²</td>
+<td><a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation">OpenStax 式 10.25</a> 与 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables">式 10.8</a>，消去角减速度</td>
+</tr>
+<tr>
+<td>所需净减速力矩</td>
+<td>$T_{\mathrm{net}}=Ia/R_t$</td>
+<td>其他力矩已补偿时可用制动器力矩</td>
+<td><a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation">OpenStax 式 10.25</a> 与 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables">式 10.8</a>，联立</td>
+</tr>
+<tr>
+<td>制动时间</td>
+<td>$t=(V_1-V_2)/(3.6a)$</td>
+<td>恒减速度，车速用 km/h</td>
+<td><a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration">OpenStax 式 3.12</a>，按减速工况移项并换算单位</td>
+</tr>
+<tr>
+<td>制动距离</td>
+<td>$s=(V_1+V_2)t/7.2$</td>
+<td>车速随时间线性下降</td>
+<td><a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration">OpenStax 式 3.10、3.11</a>，平均速度乘时间</td>
+</tr>
+</tbody></table>
+<p><strong>符号约定</strong>　$R_b$ 与 $r_b$ 是同一个有效制动半径，分别用 m 和 cm 表示。$R_t$ 是轮胎动态滚动半径，用 m 表示。$A$ 为单侧全部液压活塞的有效面积。$P$ 是实测管路压力，$P_0$ 是起效压力。$\eta$ 为卡钳效率，100% 代入 1，96% 代入 0.96。</p>
+<h2 id="2-夹紧力到底要不要乘-2"><a href="#2-夹紧力到底要不要乘-2" class="headerlink" title="2. 夹紧力到底要不要乘 2"></a>2. 夹紧力到底要不要乘 2</h2><h3 id="2-1-从单块制动片推导两侧力矩"><a href="#2-1-从单块制动片推导两侧力矩" class="headerlink" title="2.1 从单块制动片推导两侧力矩"></a>2.1 从单块制动片推导两侧力矩</h3><p><strong>单片切向摩擦力</strong>　用一个等效滑动摩擦系数描述制动片与制动盘的接触。</p>
+<p>$$<br>F_f=\mu F_N<br>$$</p>
+<p><strong>出处 · 原式</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/6-2-friction">OpenStax《University Physics Volume 1》§6.2，式 6.2</a>。$F_N$ 为该片承受的法向力大小。</p>
+<p><strong>单片制动力矩</strong>　切向摩擦力与作用半径垂直。</p>
+<p>$$<br>T_{\text{单片}}=F_fR_b=\mu F_N R_b<br>$$</p>
+<p><strong>出处 · 推导</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque">OpenStax §10.6，式 10.23</a> 给出力矩与垂直力臂的关系，代入 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/6-2-friction">§6.2，式 6.2</a>。</p>
+<p><strong>内外片的力矩之和</strong>　两侧压紧力方向相反，但两片的摩擦力矩都阻碍制动盘旋转。两侧摩擦系数或实际作用半径不同时，分别计算。</p>
+<p>$$<br>T=\mu_{\text{内}}F_{\text{内}}R_{\text{内}}<br> +\mu_{\text{外}}F_{\text{外}}R_{\text{外}}<br>$$</p>
+<p><strong>出处 · 推导</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque">OpenStax §10.6，式 10.23、10.24</a>。把两个摩擦面的力矩投影到同一旋转轴后相加。</p>
+<p><strong>两侧使用相同摩擦系数和作用半径时</strong>，提取公因子。</p>
+<p>$$<br>T=\mu(F_{\text{内}}+F_{\text{外}})R_b=\mu F_\Sigma R_b<br>$$</p>
+<p><strong>出处 · 推导</strong>　<a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech，The Brake Pads 与 The Rotor</a>。这里的 $F_\Sigma$ 是两侧法向力大小之和。</p>
+<p><strong>两侧压紧力都为单侧力 $F_1$ 时</strong>，可以进一步简化。</p>
+<p>$$<br>T=2\mu F_1R_b<br>$$</p>
+<p><strong>出处 · 推导</strong>　<a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech，The Caliper Part II、The Brake Pads、The Rotor</a>。理想条件下总压紧力是单侧力的两倍，系数 2 对应两个摩擦面，与活塞个数无关。</p>
+<h3 id="2-2-单活塞浮动钳算例"><a href="#2-2-单活塞浮动钳算例" class="headerlink" title="2.2 单活塞浮动钳算例"></a>2.2 单活塞浮动钳算例</h3><p>活塞直接推动内片，浮动钳体通过反作用力压紧外片。假设忽略滑动机构损失，单侧推力为 10,000 N，摩擦系数为 0.40，有效制动半径为 130 mm。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th align="right">内片</th>
+<th align="right">外片</th>
+<th align="right">两侧合计</th>
+<th>计算依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>压紧力大小</td>
+<td align="right">10,000 N</td>
+<td align="right">10,000 N</td>
+<td align="right">20,000 N</td>
+<td><a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech，The Caliper Part II</a></td>
+</tr>
+<tr>
+<td>切向摩擦力大小</td>
+<td align="right">4,000 N</td>
+<td align="right">4,000 N</td>
+<td align="right">8,000 N</td>
+<td><a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/6-2-friction">OpenStax 式 6.2</a></td>
+</tr>
+<tr>
+<td>制动力矩</td>
+<td align="right">520 N·m</td>
+<td align="right">520 N·m</td>
+<td align="right"><strong>1,040 N·m</strong></td>
+<td><a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque">OpenStax 式 10.23、10.24</a></td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th>已知力的定义</th>
+<th>代入过程</th>
+<th>公式来源与出处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单侧力</td>
+<td>$2\times0.40\times10,000\times0.130=1,040$ N·m</td>
+<td><a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech，The Caliper Part II 至 The Rotor</a>，本文算例</td>
+</tr>
+<tr>
+<td>两侧总力</td>
+<td>$0.40\times20,000\times0.130=1,040$ N·m</td>
+<td><a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech，The Brake Pads、The Rotor</a>，本文算例</td>
+</tr>
+</tbody></table>
+<p><strong>现场判断</strong>　如果设备只标注 <em>Clamping Force</em>，先查传感器说明或信号定义。若数值已经代表两侧实际压紧力大小之和，既不用再乘 2，也不用再乘一次卡钳效率。</p>
+<h2 id="3-Kμ-从哪里来"><a href="#3-Kμ-从哪里来" class="headerlink" title="3. Kμ 从哪里来"></a>3. Kμ 从哪里来</h2><h3 id="3-1-先选对面积和半径"><a href="#3-1-先选对面积和半径" class="headerlink" title="3.1 先选对面积和半径"></a>3.1 先选对面积和半径</h3><p><strong>单侧活塞面积</strong>　取卡钳一侧全部液压活塞的有效面积之和。对称对置四活塞卡钳通常取单侧两个活塞，按各自直径分别计算。</p>
+<p>$$<br>A=\frac{\pi}{4}\sum_i D_i^2<br>$$</p>
+<p><strong>出处 · 推导</strong>　<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=10">GTR 24 §3.1.21</a> 定义单侧有效面积，<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=55">§8.1(h)，式 8.5</a> 给出等效活塞直径。将等效直径代入 <a target="_blank" rel="noopener" href="https://openstax.org/books/prealgebra-2e/pages/9-5-solve-geometry-applications-circles-and-irregular-figures">OpenStax《Prealgebra 2e》§9.5 的圆面积公式</a> 得到上式。</p>
+<p>$$<br>A=\frac{\pi\times57^2}{4}\approx2,551.76\ \mathrm{mm^2}<br> \approx25.5176\ \mathrm{cm^2}<br>$$</p>
+<p><strong>出处 · 算例</strong>　按 <a target="_blank" rel="noopener" href="https://openstax.org/books/prealgebra-2e/pages/9-5-solve-geometry-applications-circles-and-irregular-figures">OpenStax §9.5 圆面积公式</a> 代入直径 57 mm，按 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">NIST 公制前缀表</a> 换算面积。</p>
+<p><strong>有效制动半径</strong>　用于将制动片摩擦力换算成盘上力矩。<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=10">GTR 24 §3.1.22</a> 以旋转中心到活塞中心线的距离定义盘式制动器的该项参数。<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=54">§8.1(e)</a> 要求由制动器制造商提供数值。复核报告时，应采用项目规定的半径。实物接触压力分布变化时，实际摩擦合力作用半径可能与这个参考值有差异。</p>
+<p><strong>轮胎动态滚动半径</strong>　用于轮速与车速的换算、单轮惯量及等效减速度计算。若轮胎厂给出的每公里转数为 $n$，每圈前进的距离可视为等效圆周长。</p>
+<p>$$<br>R_t=\frac{1000}{2\pi n}\ \mathrm{m}<br>$$</p>
+<p><strong>出处 · 推导</strong>　<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=9">GTR 24 §3.1.11</a> 给出每公里转数的定义，结合 <a target="_blank" rel="noopener" href="https://openstax.org/books/prealgebra-2e/pages/9-5-solve-geometry-applications-circles-and-irregular-figures">OpenStax §9.5 圆周长公式</a> 推出。代入 500 rev/km 得约 0.3183 m。</p>
+<h3 id="3-2-从油压到制动力矩"><a href="#3-2-从油压到制动力矩" class="headerlink" title="3.2 从油压到制动力矩"></a>3.2 从油压到制动力矩</h3><p><strong>有效压力</strong>　下式采用 AK Master 表观摩擦系数模型，适用于实测压力高于起效压力的计算区间。</p>
+<p>$$<br>\Delta p=p-p_0<br>$$</p>
+<p><strong>出处 · 原式中的压力项</strong>　<a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">SAE J2522-2014 §3.4，式 1</a> 的分母使用实测压力减起效压力。这里将该差值单独记为有效压力，两个压力必须同单位。</p>
+<p><strong>单侧等效推力</strong>　以下两式采用国际单位制。有效压力用 Pa，单侧活塞面积用 m²，有效制动半径用 m。</p>
+<p>$$<br>F_1=\Delta p,A_{\mathrm{SI}}\eta<br>$$</p>
+<p><strong>出处 · 推导</strong>　<a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech，The Caliper Part I</a> 给出理想液压推力。按 <a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2021-03/ECE-TRANS-WP29-2021-055e.pdf#page=18">UNECE 工作文件 2021/55，§4.78、4.80、4.82、4.83</a> 的压力项、单侧面积和效率定义修正。</p>
+<p>$$<br>T=2\mu,\Delta p,A_{\mathrm{SI}}R_b\eta<br>$$</p>
+<p><strong>出处 · 推导</strong>　将上述单侧推力代入 <a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">StopTech，The Caliper Part II 至 The Rotor</a> 的两侧制动力矩关系。压力、面积、半径和效率的组合可对照 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4，式 1</a>。上式按 SI 单位重建。</p>
+<p><strong>改用原图的工程单位</strong>　管路压力用 bar，活塞面积用 cm²，有效制动半径用 cm，力矩用 N·m。</p>
+<table>
+<thead>
+<tr>
+<th>换算式</th>
+<th>公式来源与出处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$1\ \mathrm{bar}=10^5\ \mathrm{Pa}$</td>
+<td><a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST SP 811 附录 B.8，bar 条目</a></td>
+</tr>
+<tr>
+<td>$1\ \mathrm{cm^2}=10^{-4}\ \mathrm{m^2}$</td>
+<td><a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">NIST 公制前缀表，centi</a>，长度换算因子平方</td>
+</tr>
+<tr>
+<td>$1\ \mathrm{cm}=10^{-2}\ \mathrm{m}$</td>
+<td><a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">NIST 公制前缀表，centi</a></td>
+</tr>
+<tr>
+<td>$1\ \mathrm{bar}\cdot1\ \mathrm{cm^2}\cdot1\ \mathrm{cm}=0.1\ \mathrm{N\cdot m}$</td>
+<td><a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST 附录 B.8</a> 与 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">前缀表</a>，将前三行相乘</td>
+</tr>
+</tbody></table>
+<p>$$<br>T=\frac{2\mu(P-P_0)A r_b\eta}{10}<br>$$</p>
+<p><strong>出处 · 单位换算</strong>　将上表的换算因子代入 SI 力矩式，依据 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST 附录 B.8</a> 与 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">公制前缀表</a>。分母 10 来自所选单位。</p>
+<p><strong>把固定参数写成计算系数</strong></p>
+<p>$$<br>\boxed{K_\mu=\frac{10}{2A r_b\eta}}<br>$$</p>
+<p><strong>出处 · 本文定义</strong>　沿用用户提供的公式照片第 1 行的记号，将上式中的单侧面积、半径和效率合并。系数 10 由 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST 单位换算</a> 得到。该记号及写法不作为 SAE 或 LINK 的原文引用。</p>
+<p><strong>由力矩和油压反算表观摩擦系数</strong></p>
+<p>$$<br>\boxed{\mu=\frac{TK_\mu}{P-P_0}}<br>$$</p>
+<p><strong>出处 · 推导</strong>　按 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4，式 1</a> 的压力差与两摩擦面关系，代入本文定义的计算系数。原图第 2 行省略了起效压力项。</p>
+<p><strong>由摩擦系数和油压求力矩</strong></p>
+<p>$$<br>\boxed{T=\frac{\mu(P-P_0)}{K_\mu}}<br>$$</p>
+<p><strong>出处 · 移项</strong>　由上一式解出力矩，基础关系见 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4，式 1</a>。原图第 3 行使用简化形式。</p>
+<p><strong>由目标力矩反算管路压力</strong></p>
+<p>$$<br>\boxed{P=P_0+\frac{TK_\mu}{\mu}}<br>$$</p>
+<p><strong>出处 · 移项</strong>　由 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4，式 1</a> 所对应的表观摩擦系数关系解出压力。先求有效压力，再加回起效压力。原图末行省略了这一步。</p>
+<p>按此约定，$K_\mu$ 的单位为 bar/(N·m)。改变单位、活塞面积、有效半径或效率时，均需重新核对系数。</p>
+<h3 id="3-3-原图的-9-998876109-和-10-有什么区别"><a href="#3-3-原图的-9-998876109-和-10-有什么区别" class="headerlink" title="3.3 原图的 9.998876109 和 10 有什么区别"></a>3.3 原图的 9.998876109 和 10 有什么区别</h3><p>$$<br>K_{\mu,\text{原图}}=\frac{9.998876109}{2A r_b\eta}<br>$$</p>
+<p><strong>出处 · 原图</strong>　用户提供的公式照片第 1 行。照片没有标注发布单位或标准编号，尚未找到能说明该小数来历的标准条款或 LINK 技术文件。</p>
+<table>
+<thead>
+<tr>
+<th>比较项</th>
+<th align="right">结果</th>
+<th>计算依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原图常数相对 10 的偏差</td>
+<td align="right">−0.01124%</td>
+<td>原图第 1 行与第 3.2 节单位换算值相比较</td>
+</tr>
+<tr>
+<td>采用 10 时的示例摩擦系数</td>
+<td align="right">0.400000</td>
+<td>本文设定的基准值</td>
+</tr>
+<tr>
+<td>其他输入相同，采用原图常数</td>
+<td align="right">0.399955</td>
+<td>按第 3.2 节反算式，摩擦系数与计算系数成正比</td>
+</tr>
+</tbody></table>
+<p>自行建立计算表时可按下表选择系数。复核既有报告时，先保留原始设置，再比较两种算法。</p>
+<table>
+<thead>
+<tr>
+<th>压力</th>
+<th>单侧面积</th>
+<th>有效半径</th>
+<th>力矩</th>
+<th>计算系数</th>
+<th>公式来源与出处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bar</td>
+<td>cm²</td>
+<td>cm</td>
+<td>N·m</td>
+<td>$K_\mu=10/(2A r\eta)$</td>
+<td><a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST 附录 B.8</a>、<a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">前缀表</a>，压力、面积、长度指数为 5、−4、−2</td>
+</tr>
+<tr>
+<td>bar</td>
+<td>mm²</td>
+<td>mm</td>
+<td>N·m</td>
+<td>$K_\mu=10^4/(2A r\eta)$</td>
+<td><a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST 附录 B.8</a>、<a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">前缀表</a>，指数为 5、−6、−3</td>
+</tr>
+<tr>
+<td>kPa</td>
+<td>mm²</td>
+<td>mm</td>
+<td>N·m</td>
+<td>$K_\mu=10^6/(2A r\eta)$</td>
+<td><a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">NIST 前缀表</a>，指数为 3、−6、−3</td>
+</tr>
+<tr>
+<td>MPa</td>
+<td>mm²</td>
+<td>mm</td>
+<td>N·m</td>
+<td>$K_\mu=10^3/(2A r\eta)$</td>
+<td><a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">NIST 前缀表</a>，指数为 6、−6、−3</td>
+</tr>
+</tbody></table>
+<p>上表从第 3.2 节的 SI 力矩式逐行换算。每行的三个指数分别表示换算为 Pa、m² 和 m 的十次幂。将三个换算因子相乘后取倒数，便得到该行的分子。面积和半径应按所在行的单位代入，管路压力与起效压力必须同单位。</p>
+<blockquote>
+<p><strong>对照原文时注意单位。</strong> <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">SAE J2522-2014 预览，§3.4 式 1</a> 印出的分子系数为 100。按其 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=4">§4.2～4.7</a> 列出的 N·m、kPa、mm²、mm 和本文的小数效率约定，量纲换算得到的系数为 1,000,000。两者数值不一致。本文引用该式说明变量关系，换算值按 SI 单位独立推导。复现特定报告时应以项目受控版本、软件通道单位和实测记录交叉核对。</p>
+</blockquote>
+<h2 id="4-起效压力如何影响低压力试验"><a href="#4-起效压力如何影响低压力试验" class="headerlink" title="4. 起效压力如何影响低压力试验"></a>4. 起效压力如何影响低压力试验</h2><p>卡钳需要克服密封圈阻力和内部摩擦，使摩擦片与制动盘接触并开始产生力矩。计算模型用起效压力表示这部分压力。不同试验采用的规定值可能不同。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>SAE J2522-2014</th>
+<th>GTR 24 第二次修正案</th>
+<th>数值出处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>盘式起效压力</td>
+<td>50 kPa，即 0.5 bar</td>
+<td>100 kPa，即 1 bar</td>
+<td><a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=4">J2522 §4.4</a>、<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=9">GTR 24 §3.1.19</a></td>
+</tr>
+<tr>
+<td>鼓式起效压力</td>
+<td>依制动器确定</td>
+<td>350 kPa，即 3.5 bar</td>
+<td><a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=4">J2522 §4.4</a>、<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=10">GTR 24 §3.1.19</a></td>
+</tr>
+<tr>
+<td>效率</td>
+<td>100%</td>
+<td>采用制造商指定值，未指定时取 100%</td>
+<td><a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=4">J2522 §4.7</a>、<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=53">GTR 24 表 8.1 第 23 项</a></td>
+</tr>
+</tbody></table>
+<p><strong>两种不同的压力处理方法</strong></p>
+<ul>
+<li><strong>AK Master 表观摩擦系数计算</strong>　<a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4，式 1</a> 使用压力差。如果软件通道已经扣除起效压力，就直接使用有效压力。实测管路压力不高于起效压力时，不用该式反算摩擦系数。</li>
+<li><strong>GTR 24 附录 C 的压力法</strong>　计算车辆摩擦制动占比时，<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=170">附录 C §3.2.2.2，式 C9、C10</a> 用起效压力作判断阈值。超过阈值时取实测压力，否则取零。该方法使用对应的力矩与压力比，不能直接套用第 3.2 节的减压公式。</li>
+</ul>
+<h3 id="4-1-忽略偏置的影响"><a href="#4-1-忽略偏置的影响" class="headerlink" title="4.1 忽略偏置的影响"></a>4.1 忽略偏置的影响</h3><p>保持同一采样点的力矩和计算系数不变。用原始管路压力作分母，得到的摩擦系数记为 $\mu_{\text{忽略}}$，按压力差计算的结果记为 $\mu_{\text{修正}}$。</p>
+<p>$$<br>\frac{\mu_{\text{忽略}}-\mu_{\text{修正}}}{\mu_{\text{修正}}}<br>=-\frac{P_0}{P}<br>$$</p>
+<p><strong>出处 · 本文推导</strong>　将原图第 2 行的简式与 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4，式 1</a> 的压力差形式相除，再减 1。该误差表达式由代数化简得到。</p>
+<p>下表用修正后的摩擦系数 0.400 和起效压力 0.5 bar 演示，所有数据按上式计算。</p>
+<table>
+<thead>
+<tr>
+<th align="right">管路压力</th>
+<th align="right">扣除偏置后的 μ</th>
+<th align="right">忽略偏置后的 μ</th>
+<th align="right">忽略偏置的相对误差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">5 bar</td>
+<td align="right">0.4000</td>
+<td align="right">0.3600</td>
+<td align="right">−10.00%</td>
+</tr>
+<tr>
+<td align="right">10 bar</td>
+<td align="right">0.4000</td>
+<td align="right">0.3800</td>
+<td align="right">−5.00%</td>
+</tr>
+<tr>
+<td align="right">20 bar</td>
+<td align="right">0.4000</td>
+<td align="right">0.3900</td>
+<td align="right">−2.50%</td>
+</tr>
+<tr>
+<td align="right">30 bar</td>
+<td align="right">0.4000</td>
+<td align="right">0.3933</td>
+<td align="right">−1.67%</td>
+</tr>
+<tr>
+<td align="right">50 bar</td>
+<td align="right">0.4000</td>
+<td align="right">0.3960</td>
+<td align="right">−1.00%</td>
+</tr>
+<tr>
+<td align="right">100 bar</td>
+<td align="right">0.4000</td>
+<td align="right">0.3980</td>
+<td align="right">−0.50%</td>
+</tr>
+</tbody></table>
+<p>例如在 5 bar 时，忽略 0.5 bar 会让计算值偏低 10%。这个影响远大于原图常数与 10 之间的差异。</p>
+<h3 id="4-2-LINK-参数核对"><a href="#4-2-LINK-参数核对" class="headerlink" title="4.2 LINK 参数核对"></a>4.2 LINK 参数核对</h3><p>以下名称来自《LinkData Variable List.htm》。变量表列出了字段和单位，具体数值及软件内部计算方式仍需对照试验配置。</p>
+<table>
+<thead>
+<tr>
+<th>LINK 字段</th>
+<th>含义</th>
+<th>复核要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Coefficient Multiplier A</td>
+<td>摩擦系数计算乘数</td>
+<td>用同一单位和压力定义核对是否对应 $K_\mu$</td>
+</tr>
+<tr>
+<td>Piston/Cylinder Diameter A</td>
+<td>活塞或轮缸直径</td>
+<td>核实单位为 mm，确认使用单个直径还是等效直径</td>
+</tr>
+<tr>
+<td>Number of Pistons A</td>
+<td>活塞数量</td>
+<td>核实软件计数方式，避免等效面积重复累加</td>
+</tr>
+<tr>
+<td>Effective Radius A</td>
+<td>有效制动半径</td>
+<td>单位为 mm，勿填入轮胎滚动半径</td>
+</tr>
+<tr>
+<td>Effectiveness Pressure Offset</td>
+<td>制动效能计算压力偏置</td>
+<td>单位为 bar，核查数值、符号及是否已经扣除</td>
+</tr>
+<tr>
+<td>Brake Efficiency A</td>
+<td>制动效率</td>
+<td>界面若显示 96%，公式中用 0.96</td>
+</tr>
+</tbody></table>
+<h2 id="5-台架惯量、减速度和制动距离"><a href="#5-台架惯量、减速度和制动距离" class="headerlink" title="5. 台架惯量、减速度和制动距离"></a>5. 台架惯量、减速度和制动距离</h2><h3 id="5-1-单轮名义惯量与试验惯量"><a href="#5-1-单轮名义惯量与试验惯量" class="headerlink" title="5.1 单轮名义惯量与试验惯量"></a>5.1 单轮名义惯量与试验惯量</h3><p><strong>单轮等效质量</strong>　设整车试验质量为 $M$，所测车轴制动力分配比例为 $\beta$，同轴左右轮均分。</p>
+<p>$$<br>m_w=\frac{M\beta}{2}<br>$$</p>
+<p><strong>出处 · 原式</strong>　<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=54">GTR 24 §8.1(c)，式 8.1a、8.1b，第 54 页</a>。这里统一用 $m_w$ 代表单轮名义负荷的质量数值，单位为 kg。分配比例按小数代入。</p>
+<p><strong>车速和角速度的换算</strong></p>
+<p>$$<br>v=\omega R_t<br>$$</p>
+<p><strong>出处 · 原式</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables">OpenStax《University Physics Volume 1》§10.1，式 10.4</a>。在等效滚动模型中用轮胎动态滚动半径换算线速度，角速度用 rad/s。</p>
+<p><strong>动能等效条件</strong></p>
+<p>$$<br>\frac12m_wv^2=\frac12I_n\omega^2<br>$$</p>
+<p><strong>出处 · 推导</strong>　<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=9">GTR 24 §3.1.15</a> 要求名义惯量对应相同动能。等号两边分别来自 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy">OpenStax §7.2，式 7.6</a> 的平动动能和 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy">§10.4，式 10.18</a> 的转动动能。</p>
+<p><strong>单轮名义惯量</strong></p>
+<p>$$<br>I_n=m_wR_t^2<br>$$</p>
+<p><strong>出处 · 原式</strong>　<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=54">GTR 24 §8.1(f)，式 8.3，第 54 页</a>。若已知单轮等效质量，直接使用本式，无需再除以 2。</p>
+<p>$$<br>\boxed{I_n=\frac12M\beta R_t^2}<br>$$</p>
+<p><strong>出处 · 联立</strong>　<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=54">GTR 24 §8.1(c)、(f)，式 8.1a/b 与式 8.3</a>。原图“总重”按相应试验规定的质量（kg）代入。此处的二分之一来自同轴左右均分。</p>
+<p><strong>试验惯量</strong>　GTR 24 第二次修正案的制动排放试验按道路阻力损失扣减 13%。</p>
+<p>$$<br>I_t=0.87I_n<br>$$</p>
+<p><strong>出处 · 原式</strong>　<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=55">GTR 24 §8.1(g)，式 8.4，第 55 页</a>。该系数仅用于规定采用这一修正的试验，不应自动套用到 AK Master 或 AMS。</p>
+<table>
+<thead>
+<tr>
+<th>计算项</th>
+<th>代入过程及结果</th>
+<th>公式来源与出处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单轮等效质量</td>
+<td>$2,000\times0.75/2=750$ kg</td>
+<td><a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=54">GTR 24 式 8.1a</a> 的计算结构。75% 示例取自 <a target="_blank" rel="noopener" href="https://www.scribd.com/document/421248364/Ak-Master-Sae-j2522">J2522-2003 §5.1</a></td>
+</tr>
+<tr>
+<td>单轮名义惯量</td>
+<td>$750\times0.32^2=76.8$ kg·m²</td>
+<td><a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=54">GTR 24 式 8.3</a>，本文算例</td>
+</tr>
+<tr>
+<td>假设名义惯量相同时的粉尘试验惯量</td>
+<td>$0.87\times76.8=66.816$ kg·m²</td>
+<td><a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=55">GTR 24 式 8.4</a>，仅演示 13% 的换算</td>
+</tr>
+</tbody></table>
+<p>最后一行仅用于比较。GTR 24 的实际试验质量与轴分配比例需按 <a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=53">§8.1(a)、(b)</a> 确定，表中的 75% 不代表该法规的默认值。</p>
+<h3 id="5-2-从力矩求减速度，或从减速度反算力矩"><a href="#5-2-从力矩求减速度，或从减速度反算力矩" class="headerlink" title="5.2 从力矩求减速度，或从减速度反算力矩"></a>5.2 从力矩求减速度，或从减速度反算力矩</h3><p>$$<br>T_{\mathrm{net}}=I\alpha<br>$$</p>
+<p><strong>出处 · 原式</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation">OpenStax §10.7，式 10.25</a>，绕固定轴的转动定律。$I$ 取该工况的等效惯量，$\alpha$ 取角减速度大小。</p>
+<p>$$<br>a=\alpha R_t<br>$$</p>
+<p><strong>出处 · 原式</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables">OpenStax §10.1，式 10.8</a>，切向加速度等于角加速度与半径的乘积。台架按轮胎动态滚动半径换算等效减速度。</p>
+<p>$$<br>\boxed{a=\frac{T_{\mathrm{net}}R_t}{I}}<br>$$</p>
+<p><strong>出处 · 联立</strong>　由 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation">OpenStax 式 10.25</a> 求出角减速度，再代入 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables">式 10.8</a>。对应原图第 4 行。</p>
+<p>$$<br>\boxed{T_{\mathrm{net}}=\frac{Ia}{R_t}}<br>$$</p>
+<p><strong>出处 · 移项</strong>　由 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation">OpenStax 式 10.25</a> 与 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables">式 10.8</a> 解出净减速力矩。对应原图倒数第 2 行。</p>
+<p>若电机驱动、阻力和其他补偿力矩不可忽略，须按方向计算净力矩。只有在其他力矩可忽略或已补偿时，才可将制动器测得的力矩直接代入。</p>
+<h3 id="5-3-制动时间和制动距离"><a href="#5-3-制动时间和制动距离" class="headerlink" title="5.3 制动时间和制动距离"></a>5.3 制动时间和制动距离</h3><p>初速 $V_1$ 和末速 $V_2$ 用 km/h，减速度大小 $a$ 用 m/s²，时间 $t$ 用 s，距离 $s$ 用 m。恒减速时，加速度方向与车速方向相反。速度从 km/h 换算到 m/s 时除以 3.6，依据 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST SP 811 附录 B.8 的 kilometer per hour 条目</a>。</p>
+<p><strong>制动时间</strong></p>
+<p>$$<br>t=\frac{V_1-V_2}{3.6a}<br>$$</p>
+<p><strong>出处 · 移项与换算</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration">OpenStax §3.4，式 3.12</a>，由末速度与时间的关系解出时间。对应原图第 5 行。</p>
+<p><strong>用初速、时间和减速度求距离</strong></p>
+<p>$$<br>s=\frac{V_1t}{3.6}-\frac12at^2<br>$$</p>
+<p><strong>出处 · 换算</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration">OpenStax §3.4，式 3.13</a>，初始位置取零，减速项取负。对应原图第 6 行。</p>
+<p><strong>用初速、末速和时间求距离</strong></p>
+<p>$$<br>s=\frac{(V_1+V_2)t}{7.2}<br>$$</p>
+<p><strong>出处 · 联立</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration">OpenStax §3.4，式 3.10、3.11</a>。初末速度之和除以 2 得到平均速度，再除以 3.6 换算单位。</p>
+<p><strong>用初速、末速和减速度求距离</strong></p>
+<p>$$<br>s=\frac{V_1^2-V_2^2}{2\times3.6^2a}<br>$$</p>
+<p><strong>出处 · 移项与换算</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration">OpenStax §3.4，式 3.14</a>，由速度平方与位移的关系解出距离。速度换算系数也要平方。</p>
+<p><strong>减速度波动时按速度曲线积分</strong>　相邻采样点用梯形法计算。速度用 km/h，时间戳用 s，速度取非负值。</p>
+<p>$$<br>s\approx\sum_{i=1}^{n-1}\frac{V_i+V_{i+1}}{7.2}(t_{i+1}-t_i)<br>$$</p>
+<p><strong>出处 · 数值计算</strong>　<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-key-equations">OpenStax《University Physics Volume 1》第 3 章，Position from velocity</a> 给出速度积分关系。<a target="_blank" rel="noopener" href="https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration">《Calculus Volume 2》§3.6，定理 3.4、式 3.11</a> 给出梯形法。本文按每一对采样点的实际时间差分别计算并累加，可处理不等间隔采样。</p>
+<h2 id="6-AK-Master-第-7、9、14-段为什么单独计算"><a href="#6-AK-Master-第-7、9、14-段为什么单独计算" class="headerlink" title="6. AK Master 第 7、9、14 段为什么单独计算"></a>6. AK Master 第 7、9、14 段为什么单独计算</h2><p>原图段号与 SAE J2522（AK Master）的高速制动及两次热衰退工况相符。下表按 2003 版说明。仅凭段号无法确认原图的作者和采用版本。</p>
+<table>
+<thead>
+<tr>
+<th>段号</th>
+<th>英文名称</th>
+<th>中文名称</th>
+<th align="right">目标减速度</th>
+<th>试验条件出处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7</td>
+<td>Motorway Applications</td>
+<td>高速公路制动</td>
+<td align="right">0.6 g</td>
+<td><a target="_blank" rel="noopener" href="https://www.scribd.com/document/421248364/Ak-Master-Sae-j2522">SAE J2522-2003 §6.7，表 12</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Fade 1</td>
+<td>第一次热衰退</td>
+<td align="right">0.4 g</td>
+<td><a target="_blank" rel="noopener" href="https://www.scribd.com/document/421248364/Ak-Master-Sae-j2522">SAE J2522-2003 §6.9，表 14</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Fade 2</td>
+<td>第二次热衰退</td>
+<td align="right">0.4 g</td>
+<td><a target="_blank" rel="noopener" href="https://www.scribd.com/document/421248364/Ak-Master-Sae-j2522">SAE J2522-2003 §6.14，表 20</a></td>
+</tr>
+</tbody></table>
+<p>这些工况可由规定减速度和惯量求出目标力矩，再按摩擦系数估算所需压力。<a target="_blank" rel="noopener" href="https://www.scribd.com/document/421248364/Ak-Master-Sae-j2522">SAE J2522-2003 §5.7</a> 还规定了热衰退段的力矩和温度控制要求，实际控制方式以台架程序为准。</p>
+<table>
+<thead>
+<tr>
+<th>比较项</th>
+<th>恒压力制动</th>
+<th>按目标减速度或对应力矩制动</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主要控制量</td>
+<td>管路压力</td>
+<td>减速度或对应力矩</td>
+</tr>
+<tr>
+<td>摩擦系数降低时</td>
+<td>力矩和减速度随之降低</td>
+<td>控制器需要提高压力以维持目标</td>
+</tr>
+<tr>
+<td>相同速度区间内的制动时间</td>
+<td>可能变长</td>
+<td>达到目标时基本不变</td>
+</tr>
+<tr>
+<td>复核热衰退时关注</td>
+<td>同压力下力矩下降多少</td>
+<td>同目标下压力升高多少，是否达到压力上限</td>
+</tr>
+</tbody></table>
+<h2 id="7-从-0-4-g-算到台架油压的完整示例"><a href="#7-从-0-4-g-算到台架油压的完整示例" class="headerlink" title="7. 从 0.4 g 算到台架油压的完整示例"></a>7. 从 0.4 g 算到台架油压的完整示例</h2><p>沿用第 5 节的单轮惯量 76.8 kg·m²，假设其他力矩已经补偿。以下数据用于演示计算，未取自某一台架的实测记录。</p>
+<table>
+<thead>
+<tr>
+<th>输入项</th>
+<th align="right">数值</th>
+<th>输入项</th>
+<th align="right">数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单侧活塞直径</td>
+<td align="right">57 mm</td>
+<td>单侧活塞数量</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>有效制动半径</td>
+<td align="right">130 mm</td>
+<td>轮胎动态滚动半径</td>
+<td align="right">0.320 m</td>
+</tr>
+<tr>
+<td>初始摩擦系数</td>
+<td align="right">0.40</td>
+<td>卡钳效率</td>
+<td align="right">100%</td>
+</tr>
+<tr>
+<td>起效压力</td>
+<td align="right">0.5 bar</td>
+<td>目标减速度</td>
+<td align="right">0.4 g</td>
+</tr>
+<tr>
+<td>初速</td>
+<td align="right">100 km/h</td>
+<td>末速</td>
+<td align="right">5 km/h</td>
+</tr>
+</tbody></table>
+<p><strong>起效压力与目标减速度的取值</strong>　0.5 bar 参照 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=4">J2522-2014 §4.4</a>，0.4 g 参照 <a target="_blank" rel="noopener" href="https://www.scribd.com/document/421248364/Ak-Master-Sae-j2522">J2522-2003 §6.9、6.14</a>。下列数值用于演示，计算时保留中间精度。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>计算过程</th>
+<th align="right">结果</th>
+<th>公式来源与出处</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 单侧活塞面积</td>
+<td>$\pi\times57^2/4$</td>
+<td align="right">2,551.76 mm²</td>
+<td><a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=10">GTR 24 §3.1.21</a>、<a target="_blank" rel="noopener" href="https://openstax.org/books/prealgebra-2e/pages/9-5-solve-geometry-applications-circles-and-irregular-figures">OpenStax 圆面积公式</a>，直径代入</td>
+</tr>
+<tr>
+<td>2. 计算系数</td>
+<td>$10^4/(2\times A\times130\times1)$</td>
+<td align="right">0.01507256 bar/(N·m)</td>
+<td>本文 §3.3，按 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST 单位换算</a> 和 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">毫米前缀</a> 推导</td>
+</tr>
+<tr>
+<td>3. 目标减速度</td>
+<td>$0.4\times9.80665$</td>
+<td align="right">3.92266 m/s²</td>
+<td><a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">NIST SP 811 附录 B.8，标准重力加速度</a></td>
+</tr>
+<tr>
+<td>4. 目标力矩</td>
+<td>$76.8\times3.92266/0.320$</td>
+<td align="right">941.44 N·m</td>
+<td><a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation">OpenStax 式 10.25</a> 与 <a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables">式 10.8</a>，联立</td>
+</tr>
+<tr>
+<td>5. 所需管路压力</td>
+<td>$0.5+941.4384\times K_\mu/0.40$</td>
+<td align="right"><strong>35.97 bar</strong></td>
+<td>本文 §3.2，按 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4 式 1</a> 的变量关系解出油压</td>
+</tr>
+<tr>
+<td>6. 理论制动时间</td>
+<td>$(100-5)/(3.6\times3.92266)$</td>
+<td align="right">6.73 s</td>
+<td><a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration">OpenStax 式 3.12</a>，解出时间</td>
+</tr>
+<tr>
+<td>7. 理论制动距离</td>
+<td>$(100+5)\times t/7.2$</td>
+<td align="right">98.11 m</td>
+<td><a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration">OpenStax 式 3.10、3.11</a>，平均速度乘时间</td>
+</tr>
+</tbody></table>
+<p><strong>反向验证</strong></p>
+<p>$$<br>\mu=\frac{941.4384\times0.01507256}{35.97472-0.5}\approx0.4000<br>$$</p>
+<p><strong>出处 · 算例</strong>　将上表第 2、4、5 步的结果代回本文 §3.2 的表观摩擦系数公式。压力差的定义见 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4，式 1</a>。</p>
+<p><strong>发生热衰退时</strong>　假设摩擦系数从 0.40 降到 0.30，其他条件不变。</p>
+<p>$$<br>P_{\text{衰退后}}=0.5+\frac{941.4384\times0.01507256}{0.30}<br>\approx47.80\ \mathrm{bar}<br>$$</p>
+<p><strong>出处 · 算例</strong>　按本文 §3.2 的压力反算式代入，基础关系见 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4，式 1</a>。</p>
+<p>$$<br>\frac{\Delta p_{\text{衰退后}}}{\Delta p_{\text{衰退前}}}-1<br>=\frac{0.40}{0.30}-1\approx33.3%<br>$$</p>
+<p><strong>出处 · 本文推导</strong>　将 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.4，式 1</a> 的力矩与压力差关系用于两个工况。保持力矩、面积、半径和效率不变时，有效压力与摩擦系数成反比。</p>
+<p>即使减速度曲线仍保持在 0.4 g，维持同一力矩的管路压力也可能已经从 <strong>35.97 bar 上升到 47.80 bar</strong>。分析热衰退时应同时看压力、力矩与摩擦系数。</p>
+<h2 id="8-复核原图时的检查顺序"><a href="#8-复核原图时的检查顺序" class="headerlink" title="8. 复核原图时的检查顺序"></a>8. 复核原图时的检查顺序</h2><ol>
+<li><strong>确认力的定义。</strong> 单侧力乘 2，内外片压紧力大小之和直接使用。</li>
+<li><strong>核对面积和半径。</strong> 活塞面积按单侧计算。制动力矩用有效制动半径，惯量和等效减速度用轮胎动态滚动半径。</li>
+<li><strong>统一单位。</strong> 用 bar、cm²、cm 时，$K_\mu$ 分子取 10。用 bar、mm²、mm 时取 10,000。</li>
+<li><strong>核对压力偏置和效率。</strong> 查清原始通道是否已经修正，避免重复扣除或重复折算。</li>
+<li><strong>核对试验惯量和控制模式。</strong> 分清名义惯量与试验惯量。实测减速度波动时，用速度曲线积分复核距离。</li>
+<li><strong>对齐数据区间。</strong> 对比 LINK 报告中的每脚平均摩擦系数时，先核对采样起止点和平均方式。各时刻摩擦系数的平均值通常不等于平均力矩除以平均有效压力再乘 $K_\mu$。参见 <a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014 §3.1</a> 和 <a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2021-03/ECE-TRANS-WP29-2021-055e.pdf#page=18">UNECE 2021/55 §4.83 注 1、注 2</a>。</li>
+</ol>
+<h2 id="9-资料索引与版本说明"><a href="#9-资料索引与版本说明" class="headerlink" title="9. 资料索引与版本说明"></a>9. 资料索引与版本说明</h2><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>本文引用范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>James Walker, Jr.，<a target="_blank" rel="noopener" href="https://soaraperformance.com/wp-content/uploads/2017/01/Stop-Tech-physics-of-braking-system.pdf">The Physics of Braking Systems</a>，StopTech，2005</td>
+<td>The Caliper Part I、Part II、The Brake Pads、The Rotor。用于液压推力、两侧夹紧力、摩擦力与力矩关系</td>
+</tr>
+<tr>
+<td>SAE International，<a target="_blank" rel="noopener" href="https://www.normsplash.com/Samples/SAE/157839795/SAE-J-2522-2014-en.pdf#page=3">J2522-2014，Dynamometer Global Brake Effectiveness，预览</a></td>
+<td>正文第 2～3 页，§3.1、§3.4 式 1、§4.2～4.7。关于数值系数的说明见本文 §3.3</td>
+</tr>
+<tr>
+<td>UNECE，<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2025-10/ECE-TRANS-180-Add.24-Amend2e.pdf#page=9">UN GTR No.24，Amendment 2</a>，ECE/TRANS/180/Add.24/Amend.2</td>
+<td>第 9～10 页参数定义，第 51～55 页表 8.1 及式 8.1～8.5，第 170 页附录 C 压力法</td>
+</tr>
+<tr>
+<td>UNECE，<a target="_blank" rel="noopener" href="https://unece.org/sites/default/files/2021-03/ECE-TRANS-WP29-2021-055e.pdf#page=18">ECE/TRANS/WP.29/2021/55</a>，2021 年 3 月 2 日</td>
+<td>第 18 页 §4.78～4.83，式 3。该工作文件说明参数及变量关系，引用时与 GTR 24 第二次修正案分列</td>
+</tr>
+<tr>
+<td>NIST，<a target="_blank" rel="noopener" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8">Guide to the SI，附录 B.8</a> 和 <a target="_blank" rel="noopener" href="https://www.nist.gov/pml/owm/metric-si-prefixes">Metric (SI) Prefixes</a></td>
+<td>压力、长度、速度、标准重力加速度及前缀换算</td>
+</tr>
+<tr>
+<td>OpenStax，<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration">University Physics Volume 1，§3.4</a>、<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/6-2-friction">§6.2</a>、<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy">§7.2</a>、<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables">§10.1</a>、<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-4-moment-of-inertia-and-rotational-kinetic-energy">§10.4</a>、<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-6-torque">§10.6</a>、<a target="_blank" rel="noopener" href="https://openstax.org/books/university-physics-volume-1/pages/10-7-newtons-second-law-for-rotation">§10.7</a></td>
+<td>运动学、滑动摩擦、动能、力矩、角加速度与转动定律</td>
+</tr>
+<tr>
+<td>OpenStax，<a target="_blank" rel="noopener" href="https://openstax.org/books/prealgebra-2e/pages/9-5-solve-geometry-applications-circles-and-irregular-figures">Prealgebra 2e，§9.5</a> 及 <a target="_blank" rel="noopener" href="https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration">Calculus Volume 2，§3.6</a></td>
+<td>圆周长、圆面积及梯形积分法</td>
+</tr>
+<tr>
+<td>SAE International，<a target="_blank" rel="noopener" href="https://saemobilus.sae.org/standards/j2522_200306-dynamometer-global-brake-effectiveness">J2522-2003 标准信息</a> 与 <a target="_blank" rel="noopener" href="https://www.scribd.com/document/421248364/Ak-Master-Sae-j2522">2003 版条文查阅页</a></td>
+<td>§5.1、§5.7、§6.7 表 12、§6.9 表 14、§6.14 表 20。条文查阅页为第三方转载</td>
+</tr>
+</tbody></table>
+<p><strong>原始资料</strong>　用户提供的计算公式照片及《LinkData Variable List.htm》。原图的发布单位与常数 9.998876109 的具体出处尚未确认。变量表仅用于核对字段名称和单位。正式出具报告时，按试验委托方指定的受控标准版本和实际软件配置执行。</p>
+
+    </div>
+</article>
+            </div>
+            <div class="aside">
+    
+        <div class="box widget">
+    <div class="introduction">
+        <p><img src="/images/avatar.jpg" alt="head-sculpture" /></p>
+        <p class="name">
+            
+        </p>
+        <p class="slogan">博闻强识而让    敦善行而不怠</p>
+    </div>
+</div>
+    
+        
+<div class="box widget">
+    <div class="title">最新</div>
+    <ul class="item-box">
+        
+            
+                <li><a href="/2026/12/27/%E5%88%B6%E5%8A%A8%E5%85%AC%E5%BC%8F%E4%B8%8E%E7%AE%97%E4%BE%8B/">8*</a></li>
+            
+        
+            
+                <li><a href="/2026/12/27/PID%E6%8E%A7%E5%88%B6/">PID 控制原理</a></li>
+            
+        
+            
+                <li><a href="/2026/12/25/iso-6310-gbt-22311-compressibility-v3/">刹车片压缩量与热膨胀：ISO 6310 和 GB/T 22311 对比及在线计算</a></li>
+            
+        
+            
+                <li><a href="/2026/07/27/Office2003/">Microsoft Office 2003简体中文企业用专业版 （SP3补丁包及2007兼容包）</a></li>
+            
+        
+            
+                <li><a href="/2026/07/26/a4-letter-envelope-size-comparison/">letter</a></li>
+            
+        
+            
+                <li><a href="/2026/07/05/%E5%B8%B8%E8%AF%862/">常识2</a></li>
+            
+        
+            
+                <li><a href="/2026/06/13/1.%20%E5%BA%95%E6%96%99%E6%9E%84%E6%88%90%E5%A6%82%E4%BD%95%E7%9B%B4%E6%8E%A5%E5%BD%B1%E5%93%8D%E6%91%A9%E6%93%A6%E7%B3%BB%E6%95%B0_%E5%89%AF%E6%9C%AC/">动能回收：单踏板 vs CRBS</a></li>
+            
+        
+            
+                <li><a href="/2026/06/12/1.%20%E5%BA%95%E6%96%99%E6%9E%84%E6%88%90%E5%A6%82%E4%BD%95%E7%9B%B4%E6%8E%A5%E5%BD%B1%E5%93%8D%E6%91%A9%E6%93%A6%E7%B3%BB%E6%95%B0/">底料构成如何直接影响摩擦系数</a></li>
+            
+        
+    </ul>
+</div>
+
+    
+        
+    <div class="box widget">
+        <div class="title">分类</div>
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/Arch/">Arch</a><span class="category-list-count">31</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/Arch/Autocad/">Autocad</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Arch/wiki/">wiki</a><span class="category-list-count">3</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/Brake-Squeal-Groan/">Brake Squeal/Groan</a><span class="category-list-count">5</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/FUCK%E7%BD%91%E8%AF%BE/">FUCK网课</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Office/">Office</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/brake/">brake</a><span class="category-list-count">44</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/brake/Tesla/">Tesla</a><span class="category-list-count">1</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/test/">test</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%A5%87%E6%B7%AB/">奇淫</a><span class="category-list-count">5</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%A5%87%E6%B7%AB/Windows/">Windows</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%A5%87%E6%B7%AB/office/">office</a><span class="category-list-count">3</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AE%89%E5%85%A8/">安全</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%B8%B8%E8%AF%86/">常识</a><span class="category-list-count">6</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%96%87%E7%8C%AE%E6%9C%9F%E5%88%8A/">文献期刊</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%9E%8E%E5%86%99/">瞎写</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%A4%BE%E4%BC%9A/">社会</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%AC%94%E8%AE%B0/">笔记</a><span class="category-list-count">9</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%BD%91%E5%B7%A5/">网工</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%F0%9F%8F%84/">🏄</a><span class="category-list-count">4</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/%F0%9F%8F%84/%E7%9E%8E%E5%86%99/">瞎写</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%F0%9F%8F%84/%E7%9E%8E%E8%BD%AC/">瞎转</a><span class="category-list-count">3</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/%EF%A3%BF/"></a><span class="category-list-count">7</span></li></ul>
+    </div>
+
+    
+        
+  <div class="box widget">
+    <div class="title">归档</div>
+    <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">2026-12</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">2026-07</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/06/">2026-06</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">2026-05</a><span class="archive-list-count">24</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">2026-04</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/12/">2024-12</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/05/">2023-05</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/04/">2023-04</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/02/">2023-02</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/12/">2022-12</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/05/">2022-05</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/04/">2022-04</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/02/">2022-02</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/01/">2022-01</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/12/">2021-12</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/11/">2021-11</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/10/">2021-10</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/09/">2021-09</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/02/">2021-02</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/12/">2020-12</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/10/">2020-10</a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/07/">2020-07</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/02/">2020-02</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">2019-04</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/02/">2019-02</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/05/">2018-05</a><span class="archive-list-count">1</span></li></ul>
+  </div>
+
+    
+        
+    <div class="box widget">
+        <div class="title">标签</div>
+        <div class="item-box cloud-label">
+            <a href="/tags/hexo/" style="font-size: 20px;">hexo</a> <a href="/tags/%E5%8E%8B%E7%BC%A9%E9%87%8F/" style="font-size: 10px;">压缩量</a> <a href="/tags/%E7%83%AD%E8%86%A8%E8%83%80/" style="font-size: 10px;">热膨胀</a> <a href="/tags/%E7%9E%8E%E5%86%99/" style="font-size: 20px;">瞎写</a>
+        </div>
+    </div>
+
+    
+</div>
+        </section>
+        <footer class="footer">
+    <div class="global-width footer-box">
+        <div class="copyright">
+            <span>Copyright &copy; 2019</span>
+            <span class="dotted">|</span>
+            <span>Powered by <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a></span>
+            <span class="dotted">|</span>
+            <span>Theme by <a href="javascript:">Loren</a></span>
+            <span class="dotted">|</span>
+            <span><a target="_blank" rel="noopener" href="http://www.beian.miit.gov.cn">浙ICP备18016660号-1</a></span>
+        </div>
+    </div>
+</footer>
+    </div>
+
+<script>
+    hljs.initHighlightingOnLoad();
+</script>
+</body>
+</html>
