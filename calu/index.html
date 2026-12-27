@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -120,6 +121,25 @@
             border: 1px dashed var(--border-color);
         }
 
+        .range-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .range-grid .result-value {
+            display: block;
+            margin: 0;
+            overflow-wrap: anywhere;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #rangeError {
+            margin: -8px 0 16px;
+            color: #b42318;
+            font-size: 14px;
+        }
+
         @media (max-width: 480px) {
             .calculator-container {
                 padding: 20px;
@@ -170,6 +190,34 @@
                 <div class="calc-process" id="frictionProcess">计算过程：0套 × 4片/套 × 0g ÷ 1000 = 0.000 kg</div>
             </div>
         </div>
+
+        <div class="divider"></div>
+
+        <h2>上下限计算</h2>
+        <div class="range-grid">
+            <div class="input-group">
+                <label for="rangeValue">基准值</label>
+                <input type="number" id="rangeValue" step="any" inputmode="decimal"
+                       placeholder="例如 100" oninput="calculateRange()">
+            </div>
+            <div class="input-group">
+                <label for="rangePercent">浮动比例 (%)</label>
+                <input type="number" id="rangePercent" min="0" step="any" inputmode="decimal"
+                       placeholder="例如 5" oninput="calculateRange()">
+            </div>
+        </div>
+        <p id="rangeError" role="alert" hidden></p>
+
+        <div class="result-section range-grid" aria-live="polite" aria-atomic="true">
+            <div>
+                <label class="result-title" for="lowerLimit">下限</label>
+                <output class="result-value" id="lowerLimit" for="rangeValue rangePercent">—</output>
+            </div>
+            <div>
+                <label class="result-title" for="upperLimit">上限</label>
+                <output class="result-value" id="upperLimit" for="rangeValue rangePercent">—</output>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -192,6 +240,39 @@
                 
             document.getElementById('frictionProcess').innerText = 
                 `计算过程：${sets}套 × 4片/套 × ${frictionWeight}g ÷ 1000 = ${totalFrictionKg.toFixed(3)} kg`;
+        }
+
+        function calculateRange() {
+            const value = document.getElementById('rangeValue').valueAsNumber;
+            const percent = document.getElementById('rangePercent').valueAsNumber;
+            const error = document.getElementById('rangeError');
+            const offset = Math.abs(value) * (percent / 100);
+            const lower = value - offset;
+            const upper = value + offset;
+
+            let message = '';
+            if (percent < 0) {
+                message = '浮动比例不能为负数';
+            } else if (Number.isFinite(value) && Number.isFinite(percent) &&
+                       (!Number.isFinite(lower) || !Number.isFinite(upper))) {
+                message = '计算结果超出数值范围';
+            }
+            error.textContent = message;
+            error.hidden = !message;
+
+            // 百分比除以 100 后，结果最多比两个输入的小数位之和多两位。
+            function decimals(n) {
+                const [mantissa, exponent = 0] = String(n).split('e');
+                const fraction = mantissa.split('.')[1] || '';
+                return Math.max(0, fraction.length - Number(exponent));
+            }
+            const places = decimals(value) + decimals(percent) + 2;
+            function format(n) {
+                if (message || !Number.isFinite(n)) return '—';
+                return Number(places <= 100 ? n.toFixed(places) : n.toPrecision(15));
+            }
+            document.getElementById('lowerLimit').value = format(lower);
+            document.getElementById('upperLimit').value = format(upper);
         }
 
         // --- 防御性代码区：防止小白查看源码 ---
