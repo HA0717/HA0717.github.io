@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -22,9 +23,11 @@
             color: var(--text-main);
             margin: 0;
             padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 500px));
+            gap: 24px;
+            place-content: center;
+            align-items: start;
             min-height: 100vh;
             box-sizing: border-box;
             /* 禁用网页文本选中，防止复制 */
@@ -37,7 +40,6 @@
             border-radius: 12px;
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
             width: 100%;
-            max-width: 500px;
             padding: 30px;
             box-sizing: border-box;
         }
@@ -140,6 +142,12 @@
             font-size: 14px;
         }
 
+        @media (max-width: 759px) {
+            body {
+                grid-template-columns: minmax(0, 500px);
+            }
+        }
+
         @media (max-width: 480px) {
             .calculator-container {
                 padding: 20px;
@@ -191,8 +199,9 @@
             </div>
         </div>
 
-        <div class="divider"></div>
+    </div>
 
+    <div class="calculator-container">
         <h2>上下限计算</h2>
         <div class="range-grid">
             <div class="input-group">
