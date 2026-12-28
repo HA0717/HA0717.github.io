@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+
+
+
+
+    <meta name="keywords" content=""/>
+
+
+
+    <meta name="description" content="
+​       
+　　
+PID 控制原理
+1. PID 控制基础知识1.1 什么是 PID？PID 是工业自动控制领域常用的反馈控制算法，由比例、积分和微分三部分组成。
+
+
+
+缩写
+英文
+中文
+主要作用
+
+
+
+P
+Proportional
+比例
+根据当前偏差立即修正
+
+
+I
+Integral..."/>
+
+
+<meta name="Robots" content="all">
+
+
+    <title>haha | PID 控制原理</title>
+
+
+<link rel="icon" href="/images/favicon.ico">
+
+<link rel="stylesheet" href="/css/font-awesome.min.css">
+
+
+<link rel="stylesheet" href="/css/atom-one-dark.css">
+
+
+<link rel="stylesheet" href="/css/style.css">
+
+
+<script src="/js/highlight.min.js"></script>
+
+
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+
+<script defer src="/mathjax/tex-svg-full.js"></script>
+<meta name="generator" content="Hexo 5.2.0"></head>
+<body>
+    <div class="main-container">
+        <header class="header">
+    <div class="global-width">
+        <nav class="nav-box">
+            
+                <a class="nav-item" href="/"
+                
+                >首页</a>
+            
+                <a class="nav-item" href="/resume"
+                
+                >网站</a>
+            
+                <a class="nav-item" href="/IELTS"
+                
+                >Verba</a>
+            
+                <a class="nav-item" href="/ziliao"
+                
+                >资料</a>
+            
+                <a class="nav-item" href="/movies"
+                
+                >电影</a>
+            
+                <a class="nav-item" href="/curve"
+                
+                >曲线</a>
+            
+                <a class="nav-item" href="/calu"
+                
+                >kg</a>
+            
+                <a class="nav-item" href="/10086"
+                
+                >拾像</a>
+            
+        </nav>
+    </div>
+</header>
+
+        <section class="content global-width">
+            <div class="main">
+                <article class="box post">
+    <div class="post-title align-center detail-title">PID 控制原理</div>
+    <div class="post-meta align-center">
+        
+        <i class="fa fa-calendar"></i> <time>2026-12-27</time>
+        <span class="dotted">|</span>
+        <i class="fa fa-user"></i> 
+        
+            
+                <span class="dotted">|</span>
+                <i class="fa fa-folder-open-o"></i>
+                <a class="category-link" href="/categories/brake/">brake</a>
+
+                
+
+            
+            
+        
+    </div>
+
+    <div class="post-content">
+        <hr>
+<p>​       </p>
+<p>　　<a id="more"></a></p>
+<h1 id="PID-控制原理"><a href="#PID-控制原理" class="headerlink" title="PID 控制原理"></a>PID 控制原理</h1><hr>
+<h1 id="1-PID-控制基础知识"><a href="#1-PID-控制基础知识" class="headerlink" title="1. PID 控制基础知识"></a>1. PID 控制基础知识</h1><h2 id="1-1-什么是-PID？"><a href="#1-1-什么是-PID？" class="headerlink" title="1.1 什么是 PID？"></a>1.1 什么是 PID？</h2><p>PID 是工业自动控制领域常用的反馈控制算法，由比例、积分和微分三部分组成。</p>
+<table>
+<thead>
+<tr>
+<th>缩写</th>
+<th>英文</th>
+<th>中文</th>
+<th>主要作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P</td>
+<td>Proportional</td>
+<td>比例</td>
+<td>根据当前偏差立即修正</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Integral</td>
+<td>积分</td>
+<td>根据历史累积偏差进行补偿</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Derivative</td>
+<td>微分</td>
+<td>根据变化趋势进行修正</td>
+</tr>
+</tbody></table>
+<p>通俗理解如下。</p>
+<ul>
+<li>P 关注现在差多少。</li>
+<li>I 关注过去累计差多少。</li>
+<li>D 关注偏差变化得有多快。</li>
+</ul>
+<h2 id="1-2-常见控制参数"><a href="#1-2-常见控制参数" class="headerlink" title="1.2 常见控制参数"></a>1.2 常见控制参数</h2><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Setpoint</td>
+<td>目标值</td>
+<td>希望达到的数值</td>
+</tr>
+<tr>
+<td>Actual Value</td>
+<td>实际值</td>
+<td>实际测量数值</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>反馈值</td>
+<td>返回控制器的测量数据</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>偏差</td>
+<td>目标值与实际值之差</td>
+</tr>
+<tr>
+<td>Gain</td>
+<td>增益</td>
+<td>控制器的放大系数</td>
+</tr>
+<tr>
+<td>Pgain</td>
+<td>比例增益</td>
+<td>当前偏差对应的修正力度</td>
+</tr>
+<tr>
+<td>Igain</td>
+<td>积分增益</td>
+<td>累积偏差对应的修正力度</td>
+</tr>
+<tr>
+<td>Dgain</td>
+<td>微分增益</td>
+<td>偏差变化率对应的修正力度</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>输出</td>
+<td>控制器产生的执行指令</td>
+</tr>
+</tbody></table>
+<p>偏差计算公式为：</p>
+<p>$$<br>e(t)=r(t)-y(t)<br>$$</p>
+<p>其中：</p>
+<ul>
+<li>e(t) 为偏差</li>
+<li>r(t) 为目标值</li>
+<li>y(t) 为实际值</li>
+</ul>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th align="right">数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目标制动力矩</td>
+<td align="right">1000 N·m</td>
+</tr>
+<tr>
+<td>实际制动力矩</td>
+<td align="right">980 N·m</td>
+</tr>
+<tr>
+<td>偏差</td>
+<td align="right">20 N·m</td>
+</tr>
+</tbody></table>
+<p>这里的 20 N·m 是 Error，Pgain 则是决定如何处理这个偏差的比例系数。</p>
+<hr>
+<h1 id="2-为什么机器无法始终精准输出指定力矩？"><a href="#2-为什么机器无法始终精准输出指定力矩？" class="headerlink" title="2. 为什么机器无法始终精准输出指定力矩？"></a>2. 为什么机器无法始终精准输出指定力矩？</h1><h2 id="2-1-制动力矩的产生"><a href="#2-1-制动力矩的产生" class="headerlink" title="2.1 制动力矩的产生"></a>2.1 制动力矩的产生</h2><p>在摩擦片与制动盘持续相对滑动的情况下，制动力矩可以近似表示为：</p>
+<p>$$<br>T_b=\mu F_N R_e<br>$$</p>
+<p>其中：</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tb</td>
+<td>制动力矩</td>
+<td>N·m</td>
+</tr>
+<tr>
+<td>μ</td>
+<td>摩擦系数</td>
+<td>无量纲</td>
+</tr>
+<tr>
+<td>FN</td>
+<td>内外摩擦片法向力之和</td>
+<td>N</td>
+</tr>
+<tr>
+<td>Re</td>
+<td>有效摩擦半径</td>
+<td>m</td>
+</tr>
+</tbody></table>
+<p>对于理想单活塞浮动式卡钳：</p>
+<p>$$<br>F_N\approx2PA<br>$$</p>
+<p>因此：</p>
+<p>$$<br>T_b\approx2\mu PA R_e<br>$$</p>
+<p>其中 P 为液压压力，单位 Pa，A 为活塞面积，单位 m²。</p>
+<p>注意已经使用内外片法向力之和时，不需要再次乘以 2。</p>
+<h2 id="2-2-恒定压力不一定产生恒定力矩"><a href="#2-2-恒定压力不一定产生恒定力矩" class="headerlink" title="2.2 恒定压力不一定产生恒定力矩"></a>2.2 恒定压力不一定产生恒定力矩</h2><p>假设：</p>
+<ul>
+<li>制动压力为 20 bar</li>
+<li>两侧法向力之和为 20000 N</li>
+<li>有效摩擦半径为 0.125 m</li>
+</ul>
+<p>保持其他参数不变，仅改变摩擦系数。</p>
+<table>
+<thead>
+<tr>
+<th>制动压力</th>
+<th align="right">摩擦系数</th>
+<th align="right">制动力矩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>20 bar</td>
+<td align="right">0.30</td>
+<td align="right">750 N·m</td>
+</tr>
+<tr>
+<td>20 bar</td>
+<td align="right">0.35</td>
+<td align="right">875 N·m</td>
+</tr>
+<tr>
+<td>20 bar</td>
+<td align="right">0.38</td>
+<td align="right">950 N·m</td>
+</tr>
+<tr>
+<td>20 bar</td>
+<td align="right">0.40</td>
+<td align="right">1000 N·m</td>
+</tr>
+<tr>
+<td>20 bar</td>
+<td align="right">0.42</td>
+<td align="right">1050 N·m</td>
+</tr>
+<tr>
+<td>20 bar</td>
+<td align="right">0.45</td>
+<td align="right">1125 N·m</td>
+</tr>
+<tr>
+<td>20 bar</td>
+<td align="right">0.50</td>
+<td align="right">1250 N·m</td>
+</tr>
+</tbody></table>
+<p>即使台架将压力精准控制在 20 bar，摩擦系数变化仍然会导致制动力矩变化。</p>
+<p>影响摩擦系数及制动力矩的因素包括：</p>
+<ul>
+<li>制动盘温度</li>
+<li>摩擦片温度</li>
+<li>滑动速度</li>
+<li>制动压力</li>
+<li>磨合程度</li>
+<li>摩擦膜状态</li>
+<li>表面粗糙度</li>
+<li>接触刚度</li>
+<li>摩擦材料配方</li>
+<li>黏滑现象</li>
+</ul>
+<h2 id="2-3-电机力矩与制动力矩"><a href="#2-3-电机力矩与制动力矩" class="headerlink" title="2.3 电机力矩与制动力矩"></a>2.3 电机力矩与制动力矩</h2><p>台架电机输出力矩和制动力矩属于两个不同的物理量。</p>
+<p>将各项折算至同一根轴后，简化力矩平衡公式为：</p>
+<p>$$<br>T_m-T_b-T_f=J\alpha<br>$$</p>
+<table>
+<thead>
+<tr>
+<th>符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tm</td>
+<td>电机驱动力矩</td>
+</tr>
+<tr>
+<td>Tb</td>
+<td>制动力矩</td>
+</tr>
+<tr>
+<td>Tf</td>
+<td>传动系统损失力矩</td>
+</tr>
+<tr>
+<td>J</td>
+<td>等效转动惯量</td>
+</tr>
+<tr>
+<td>α</td>
+<td>角加速度</td>
+</tr>
+</tbody></table>
+<p>恒速运行时：</p>
+<p>$$<br>\alpha=0<br>$$</p>
+<p>因此：</p>
+<p>$$<br>T_m=T_b+T_f<br>$$</p>
+<p>在加速、减速及黏滑过程中，还需要考虑惯量、轴系扭转和弹性储能。</p>
+<hr>
+<h1 id="3-开环控制与闭环控制"><a href="#3-开环控制与闭环控制" class="headerlink" title="3. 开环控制与闭环控制"></a>3. 开环控制与闭环控制</h1><h2 id="3-1-Open-Loop-Control-开环控制"><a href="#3-1-Open-Loop-Control-开环控制" class="headerlink" title="3.1 Open Loop Control 开环控制"></a>3.1 Open Loop Control 开环控制</h2><p>控制系统按照预设指令输出，不利用被控量的实际反馈进行修正。</p>
+<p>例如：</p>
+<ol>
+<li>根据经验，20 bar 可以产生约 1000 N·m。</li>
+<li>台架施加 20 bar。</li>
+<li>实际产生 950 N·m。</li>
+<li>系统不根据力矩偏差调整压力。</li>
+</ol>
+<p>此时系统对制动力矩而言属于开环控制。</p>
+<h2 id="3-2-Closed-Loop-Control-闭环控制"><a href="#3-2-Closed-Loop-Control-闭环控制" class="headerlink" title="3.2 Closed Loop Control 闭环控制"></a>3.2 Closed Loop Control 闭环控制</h2><p>控制系统持续比较目标值和实际值，并根据偏差进行修正。</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    A[目标力矩 1000 N·m] --&gt; B[计算偏差]</span><br><span class="line">    B --&gt; C[PI 控制器]</span><br><span class="line">    C --&gt; D[调整制动压力]</span><br><span class="line">    D --&gt; E[制动器产生力矩]</span><br><span class="line">    E --&gt; F[力矩传感器]</span><br><span class="line">    F --&gt; B</span><br></pre></td></tr></table></figure>
+
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th align="right">次数</th>
+<th align="right">目标力矩</th>
+<th align="right">实际力矩</th>
+<th align="right">偏差</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1</td>
+<td align="right">1000</td>
+<td align="right">900</td>
+<td align="right">100</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">1000</td>
+<td align="right">950</td>
+<td align="right">50</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">1000</td>
+<td align="right">980</td>
+<td align="right">20</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">1000</td>
+<td align="right">995</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">1000</td>
+<td align="right">1000</td>
+<td align="right">0</td>
+</tr>
+</tbody></table>
+<p>以上为示意数据。</p>
+<h2 id="3-3-LINK-台架常见控制模式"><a href="#3-3-LINK-台架常见控制模式" class="headerlink" title="3.3 LINK 台架常见控制模式"></a>3.3 LINK 台架常见控制模式</h2><table>
+<thead>
+<tr>
+<th>控制模式</th>
+<th>主要控制目标</th>
+<th>允许变化的参数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pressure</td>
+<td>制动压力</td>
+<td>制动力矩</td>
+</tr>
+<tr>
+<td>Torque</td>
+<td>制动力矩</td>
+<td>制动压力</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>主轴转速</td>
+<td>电机驱动力矩</td>
+</tr>
+<tr>
+<td>Deceleration</td>
+<td>减速度</td>
+<td>制动压力或力矩</td>
+</tr>
+<tr>
+<td>Force</td>
+<td>作用力</td>
+<td>执行机构输出</td>
+</tr>
+</tbody></table>
+<p>同一台架可以同时运行多个闭环控制系统。</p>
+<p>例如，电机负责转速闭环，液压系统负责压力闭环，同时记录制动力矩。</p>
+<hr>
+<h1 id="4-Pgain-比例增益"><a href="#4-Pgain-比例增益" class="headerlink" title="4. Pgain 比例增益"></a>4. Pgain 比例增益</h1><h2 id="4-1-基本原理"><a href="#4-1-基本原理" class="headerlink" title="4.1 基本原理"></a>4.1 基本原理</h2><p>Pgain 的主要作用是根据当前偏差计算立即需要施加的修正量。</p>
+<p>$$<br>P(t)=K_p e(t)<br>$$</p>
+<p>其中：</p>
+<ul>
+<li>Kp 为比例增益</li>
+<li>e(t) 为当前偏差</li>
+<li>P(t) 为比例修正量</li>
+</ul>
+<h2 id="4-2-计算示例"><a href="#4-2-计算示例" class="headerlink" title="4.2 计算示例"></a>4.2 计算示例</h2><p>假设采用力矩反馈修正压力指令。</p>
+<p>目标力矩为 1000 N·m。</p>
+<p>比例增益为：</p>
+<p>$$<br>K_p=0.01\ \mathrm{bar/(N\cdot m)}<br>$$</p>
+<table>
+<thead>
+<tr>
+<th align="right">实际力矩</th>
+<th align="right">偏差</th>
+<th align="right">P 修正量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">800</td>
+<td align="right">200</td>
+<td align="right">+2.00 bar</td>
+</tr>
+<tr>
+<td align="right">900</td>
+<td align="right">100</td>
+<td align="right">+1.00 bar</td>
+</tr>
+<tr>
+<td align="right">950</td>
+<td align="right">50</td>
+<td align="right">+0.50 bar</td>
+</tr>
+<tr>
+<td align="right">980</td>
+<td align="right">20</td>
+<td align="right">+0.20 bar</td>
+</tr>
+<tr>
+<td align="right">990</td>
+<td align="right">10</td>
+<td align="right">+0.10 bar</td>
+</tr>
+<tr>
+<td align="right">1000</td>
+<td align="right">0</td>
+<td align="right">0 bar</td>
+</tr>
+<tr>
+<td align="right">1010</td>
+<td align="right">-10</td>
+<td align="right">-0.10 bar</td>
+</tr>
+<tr>
+<td align="right">1050</td>
+<td align="right">-50</td>
+<td align="right">-0.50 bar</td>
+</tr>
+</tbody></table>
+<p>实际值越接近目标值，比例修正量越小。</p>
+<p>需要注意，偏差持续不变时，P 项也保持不变，不会每秒重复累加。</p>
+<h2 id="4-3-Pgain-大小的影响"><a href="#4-3-Pgain-大小的影响" class="headerlink" title="4.3 Pgain 大小的影响"></a>4.3 Pgain 大小的影响</h2><table>
+<thead>
+<tr>
+<th>Pgain</th>
+<th>可能出现的现象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>过小</td>
+<td>响应缓慢，偏差较大</td>
+</tr>
+<tr>
+<td>合适</td>
+<td>响应迅速，相对稳定</td>
+</tr>
+<tr>
+<td>过大</td>
+<td>超调、来回振荡</td>
+</tr>
+<tr>
+<td>极大</td>
+<td>可能导致控制系统失稳</td>
+</tr>
+</tbody></table>
+<h2 id="4-4-为什么只有-P-控制可能不够？"><a href="#4-4-为什么只有-P-控制可能不够？" class="headerlink" title="4.4 为什么只有 P 控制可能不够？"></a>4.4 为什么只有 P 控制可能不够？</h2><p>假设系统需要持续增加 0.4 bar 才能维持目标力矩。</p>
+<p>当实际力矩达到目标值时：</p>
+<p>$$<br>e=0<br>$$</p>
+<p>因此：</p>
+<p>$$<br>P=K_p\times0=0<br>$$</p>
+<p>比例补偿消失后，力矩可能再次下降。</p>
+<p>最终系统可能在距离目标值还有一定偏差的位置达到平衡。</p>
+<p>这种现象称为稳态误差。</p>
+<p><strong>Steady-State Error — 稳态误差</strong></p>
+<hr>
+<h1 id="5-Igain-积分增益"><a href="#5-Igain-积分增益" class="headerlink" title="5. Igain 积分增益"></a>5. Igain 积分增益</h1><h2 id="5-1-基本原理"><a href="#5-1-基本原理" class="headerlink" title="5.1 基本原理"></a>5.1 基本原理</h2><p>Igain 中的 I 是大写英文字母 I，代表 Integral。</p>
+<p>积分控制将偏差随时间累积起来，并根据积分增益计算补偿量。</p>
+<p>$$<br>I(t)=I(0)+K_i\int_0^t e(\tau)d\tau<br>$$</p>
+<p>当偏差保持不变时，可以简化为：</p>
+<p>$$<br>I=K_i e t<br>$$</p>
+<p>假设积分初值为零。</p>
+<h2 id="5-2-计算示例"><a href="#5-2-计算示例" class="headerlink" title="5.2 计算示例"></a>5.2 计算示例</h2><p>假设：</p>
+<ul>
+<li>目标力矩为 1000 N·m</li>
+<li>实际力矩持续为 980 N·m</li>
+<li>偏差为 20 N·m</li>
+<li>Kp 为 0.01</li>
+<li>Ki 为 0.005</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th align="right">时间</th>
+<th align="right">偏差</th>
+<th align="right">P 项</th>
+<th align="right">I 项</th>
+<th align="right">合计修正量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0 s</td>
+<td align="right">20</td>
+<td align="right">0.20</td>
+<td align="right">0.00</td>
+<td align="right">0.20 bar</td>
+</tr>
+<tr>
+<td align="right">1 s</td>
+<td align="right">20</td>
+<td align="right">0.20</td>
+<td align="right">0.10</td>
+<td align="right">0.30 bar</td>
+</tr>
+<tr>
+<td align="right">2 s</td>
+<td align="right">20</td>
+<td align="right">0.20</td>
+<td align="right">0.20</td>
+<td align="right">0.40 bar</td>
+</tr>
+<tr>
+<td align="right">3 s</td>
+<td align="right">20</td>
+<td align="right">0.20</td>
+<td align="right">0.30</td>
+<td align="right">0.50 bar</td>
+</tr>
+<tr>
+<td align="right">4 s</td>
+<td align="right">20</td>
+<td align="right">0.20</td>
+<td align="right">0.40</td>
+<td align="right">0.60 bar</td>
+</tr>
+<tr>
+<td align="right">5 s</td>
+<td align="right">20</td>
+<td align="right">0.20</td>
+<td align="right">0.50</td>
+<td align="right">0.70 bar</td>
+</tr>
+</tbody></table>
+<p>该表假设反馈值保持不变，专门用于解释积分累积过程。</p>
+<p>实际闭环控制中，反馈值会随着输出变化。</p>
+<h2 id="5-3-偏差归零后会发生什么？"><a href="#5-3-偏差归零后会发生什么？" class="headerlink" title="5.3 偏差归零后会发生什么？"></a>5.3 偏差归零后会发生什么？</h2><p>假设积分项已经累积至 0.4 bar，此时实际力矩达到目标。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th align="right">数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目标力矩</td>
+<td align="right">1000 N·m</td>
+</tr>
+<tr>
+<td>实际力矩</td>
+<td align="right">1000 N·m</td>
+</tr>
+<tr>
+<td>Error</td>
+<td align="right">0 N·m</td>
+</tr>
+<tr>
+<td>P 项</td>
+<td align="right">0 bar</td>
+</tr>
+<tr>
+<td>I 项</td>
+<td align="right">0.4 bar</td>
+</tr>
+</tbody></table>
+<p>在理想积分控制下，偏差归零后，积分停止累积，并保留已经产生的补偿量。</p>
+<p>这就是积分项能够帮助消除稳态误差的原因。</p>
+<h2 id="5-4-Igain-是否代表消除偏差的速度？"><a href="#5-4-Igain-是否代表消除偏差的速度？" class="headerlink" title="5.4 Igain 是否代表消除偏差的速度？"></a>5.4 Igain 是否代表消除偏差的速度？</h2><p>Igain 决定积分补偿的累积速度。</p>
+<p>$$<br>\frac{dI}{dt}=K_i e(t)<br>$$</p>
+<p>假设偏差为 20 N·m。</p>
+<table>
+<thead>
+<tr>
+<th align="right">Igain</th>
+<th align="right">积分补偿增加速度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0.001</td>
+<td align="right">0.02 bar/s</td>
+</tr>
+<tr>
+<td align="right">0.005</td>
+<td align="right">0.10 bar/s</td>
+</tr>
+<tr>
+<td align="right">0.010</td>
+<td align="right">0.20 bar/s</td>
+</tr>
+<tr>
+<td align="right">0.020</td>
+<td align="right">0.40 bar/s</td>
+</tr>
+</tbody></table>
+<p>实际偏差消除速度还受到以下因素影响：</p>
+<ul>
+<li>液压系统响应速度</li>
+<li>阀体动作速度</li>
+<li>制动系统刚度</li>
+<li>摩擦系数变化</li>
+<li>传感器延迟</li>
+<li>控制周期</li>
+<li>其他控制参数</li>
+</ul>
+<p>因此，Igain 增大不一定意味着系统更快稳定。</p>
+<h2 id="5-5-Igain-大小的影响"><a href="#5-5-Igain-大小的影响" class="headerlink" title="5.5 Igain 大小的影响"></a>5.5 Igain 大小的影响</h2><table>
+<thead>
+<tr>
+<th>Igain</th>
+<th>可能出现的现象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>关闭积分作用，可能存在稳态误差</td>
+</tr>
+<tr>
+<td>过小</td>
+<td>持续偏差消除缓慢</td>
+</tr>
+<tr>
+<td>合适</td>
+<td>有助于消除稳态误差</td>
+</tr>
+<tr>
+<td>过大</td>
+<td>容易超调及反复振荡</td>
+</tr>
+</tbody></table>
+<hr>
+<h1 id="6-Dgain-微分增益"><a href="#6-Dgain-微分增益" class="headerlink" title="6. Dgain 微分增益"></a>6. Dgain 微分增益</h1><p>微分控制关注偏差变化的趋势。</p>
+<p>$$<br>D(t)=K_d\frac{de(t)}{dt}<br>$$</p>
+<p>例如，目标力矩为 1000 N·m，实际力矩快速上升。</p>
+<table>
+<thead>
+<tr>
+<th align="right">时间</th>
+<th align="right">实际力矩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0.0 s</td>
+<td align="right">800 N·m</td>
+</tr>
+<tr>
+<td align="right">0.1 s</td>
+<td align="right">870 N·m</td>
+</tr>
+<tr>
+<td align="right">0.2 s</td>
+<td align="right">940 N·m</td>
+</tr>
+<tr>
+<td align="right">0.3 s</td>
+<td align="right">990 N·m</td>
+</tr>
+</tbody></table>
+<p>虽然目前尚未达到目标，但按照当前上升趋势，力矩可能很快超过目标。</p>
+<p>微分控制可以根据变化趋势提前减小修正力度。</p>
+<table>
+<thead>
+<tr>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有助于抑制超调</td>
+<td>对测量噪声敏感</td>
+</tr>
+<tr>
+<td>有助于改善动态响应</td>
+<td>可能放大高频干扰</td>
+</tr>
+<tr>
+<td>可以增加系统阻尼效果</td>
+<td>通常需要合适的滤波</td>
+</tr>
+</tbody></table>
+<p>实际设备中也经常使用 PI 控制。</p>
+<p>仅看到 Pgain 和 Igain，不能确定整台设备的其他控制回路是否使用微分控制。</p>
+<hr>
+<h1 id="7-PID-完整控制公式"><a href="#7-PID-完整控制公式" class="headerlink" title="7. PID 完整控制公式"></a>7. PID 完整控制公式</h1><p>常见并联式 PID 控制公式为：</p>
+<p>$$<br>u(t)=u_0+K_pe(t)+K_i\int_0^t e(\tau)d\tau+K_d\frac{de(t)}{dt}<br>$$</p>
+<p>其中：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>u0</td>
+<td>基础输出或前馈指令</td>
+</tr>
+<tr>
+<td>Kp</td>
+<td>比例增益</td>
+</tr>
+<tr>
+<td>Ki</td>
+<td>积分增益</td>
+</tr>
+<tr>
+<td>Kd</td>
+<td>微分增益</td>
+</tr>
+<tr>
+<td>e(t)</td>
+<td>实时偏差</td>
+</tr>
+<tr>
+<td>u(t)</td>
+<td>控制器输出</td>
+</tr>
+</tbody></table>
+<p>如果仅使用 PI 控制：</p>
+<p>$$<br>u(t)=u_0+K_pe(t)+K_i\int_0^t e(\tau)d\tau<br>$$</p>
+<h2 id="7-1-积分时间与积分增益"><a href="#7-1-积分时间与积分增益" class="headerlink" title="7.1 积分时间与积分增益"></a>7.1 积分时间与积分增益</h2><p>部分设备使用积分时间 Ti，而其他设备使用积分增益 Ki。</p>
+<p>在对应的标准式和并联式控制器中：</p>
+<p>$$<br>K_i=\frac{K_p}{T_i}<br>$$</p>
+<p>固定 Kp 时：</p>
+<ul>
+<li>Ki 越大，积分作用越强。</li>
+<li>Ti 越大，积分作用越弱。</li>
+</ul>
+<p>因此，不同设备之间不能直接照搬 PID 参数。</p>
+<hr>
+<h1 id="8-完整-PI-控制计算示例"><a href="#8-完整-PI-控制计算示例" class="headerlink" title="8. 完整 PI 控制计算示例"></a>8. 完整 PI 控制计算示例</h1><h2 id="8-1-初始条件"><a href="#8-1-初始条件" class="headerlink" title="8.1 初始条件"></a>8.1 初始条件</h2><p>假设某制动器在 20 bar 附近满足以下局部近似关系：</p>
+<p>$$<br>T=980+50(P-20)<br>$$</p>
+<p>即每增加 1 bar，制动力矩增加约 50 N·m。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th align="right">设定值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目标力矩</td>
+<td align="right">1000 N·m</td>
+</tr>
+<tr>
+<td>初始力矩</td>
+<td align="right">980 N·m</td>
+</tr>
+<tr>
+<td>基础压力</td>
+<td align="right">20 bar</td>
+</tr>
+<tr>
+<td>比例增益</td>
+<td align="right">0.010</td>
+</tr>
+<tr>
+<td>积分增益</td>
+<td align="right">0.005</td>
+</tr>
+<tr>
+<td>演算时间间隔</td>
+<td align="right">1 s</td>
+</tr>
+</tbody></table>
+<p>达到目标所需要增加的压力为：</p>
+<p>$$<br>\Delta P=\frac{1000-980}{50}=0.4\ \mathrm{bar}<br>$$</p>
+<p>最终需要维持的压力为 20.4 bar。</p>
+<h2 id="8-2-仅使用-P-控制"><a href="#8-2-仅使用-P-控制" class="headerlink" title="8.2 仅使用 P 控制"></a>8.2 仅使用 P 控制</h2><p>稳定后：</p>
+<p>$$<br>P=20+0.01e<br>$$</p>
+<p>代入力矩公式：</p>
+<p>$$<br>T=980+0.5e<br>$$</p>
+<p>又因为：</p>
+<p>$$<br>e=1000-T<br>$$</p>
+<p>计算结果为：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th align="right">稳态结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>实际制动力矩</td>
+<td align="right">986.67 N·m</td>
+</tr>
+<tr>
+<td>实际压力</td>
+<td align="right">20.133 bar</td>
+</tr>
+<tr>
+<td>稳态误差</td>
+<td align="right">13.33 N·m</td>
+</tr>
+</tbody></table>
+<h2 id="8-3-使用-PI-控制"><a href="#8-3-使用-PI-控制" class="headerlink" title="8.3 使用 PI 控制"></a>8.3 使用 PI 控制</h2><p>假设本次压力指令在下一次采样时反映为力矩。</p>
+<table>
+<thead>
+<tr>
+<th align="right">时间 s</th>
+<th align="right">力矩 N·m</th>
+<th align="right">偏差 N·m</th>
+<th align="right">P 项 bar</th>
+<th align="right">I 项 bar</th>
+<th align="right">压力指令 bar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0</td>
+<td align="right">980.00</td>
+<td align="right">20.00</td>
+<td align="right">0.2000</td>
+<td align="right">0.0000</td>
+<td align="right">20.2000</td>
+</tr>
+<tr>
+<td align="right">1</td>
+<td align="right">990.00</td>
+<td align="right">10.00</td>
+<td align="right">0.1000</td>
+<td align="right">0.1000</td>
+<td align="right">20.2000</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td align="right">990.00</td>
+<td align="right">10.00</td>
+<td align="right">0.1000</td>
+<td align="right">0.1500</td>
+<td align="right">20.2500</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td align="right">992.50</td>
+<td align="right">7.50</td>
+<td align="right">0.0750</td>
+<td align="right">0.2000</td>
+<td align="right">20.2750</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td align="right">993.75</td>
+<td align="right">6.25</td>
+<td align="right">0.0625</td>
+<td align="right">0.2375</td>
+<td align="right">20.3000</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td align="right">995.00</td>
+<td align="right">5.00</td>
+<td align="right">0.0500</td>
+<td align="right">0.2688</td>
+<td align="right">20.3188</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td align="right">998.26</td>
+<td align="right">1.74</td>
+<td align="right">0.0174</td>
+<td align="right">0.3545</td>
+<td align="right">20.3719</td>
+</tr>
+<tr>
+<td align="right">20</td>
+<td align="right">999.79</td>
+<td align="right">0.21</td>
+<td align="right">0.0021</td>
+<td align="right">0.3945</td>
+<td align="right">20.3966</td>
+</tr>
+<tr>
+<td align="right">稳定后</td>
+<td align="right">1000.00</td>
+<td align="right">0.00</td>
+<td align="right">0.0000</td>
+<td align="right">0.4000</td>
+<td align="right">20.4000</td>
+</tr>
+</tbody></table>
+<p>可以发现：</p>
+<ol>
+<li>初始阶段主要依靠比例控制修正。</li>
+<li>随着偏差减小，比例项逐渐减小。</li>
+<li>积分项逐渐累积。</li>
+<li>偏差归零后，积分项保持必要的补偿。</li>
+<li>最终力矩稳定在目标值。</li>
+</ol>
+<p>以上为教学模型，演算周期和增益均不代表 LINK 台架实际参数。</p>
+<hr>
+<h1 id="9-控制系统常见异常现象"><a href="#9-控制系统常见异常现象" class="headerlink" title="9. 控制系统常见异常现象"></a>9. 控制系统常见异常现象</h1><h2 id="9-1-Overshoot-超调"><a href="#9-1-Overshoot-超调" class="headerlink" title="9.1 Overshoot 超调"></a>9.1 Overshoot 超调</h2><p>实际值超过目标值的现象。</p>
+<p>例如从零开始施加制动：</p>
+<ul>
+<li>目标力矩为 1000 N·m</li>
+<li>实际最大力矩为 1100 N·m</li>
+</ul>
+<p>超调量为：</p>
+<p>$$<br>1100-1000=100\ \mathrm{N\cdot m}<br>$$</p>
+<p>相对于目标值的超调百分比为：</p>
+<p>$$<br>\frac{1100-1000}{1000}\times100%=10%<br>$$</p>
+<p>可能原因包括：</p>
+<ul>
+<li>比例增益过大</li>
+<li>积分增益过大</li>
+<li>系统响应延迟</li>
+<li>液压系统惯性</li>
+<li>积分累积过多</li>
+</ul>
+<h2 id="9-2-Oscillation-振荡"><a href="#9-2-Oscillation-振荡" class="headerlink" title="9.2 Oscillation 振荡"></a>9.2 Oscillation 振荡</h2><p>实际值在目标值附近反复增加和降低。</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th align="right">时间</th>
+<th align="right">制动力矩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">1 s</td>
+<td align="right">900</td>
+</tr>
+<tr>
+<td align="right">2 s</td>
+<td align="right">1100</td>
+</tr>
+<tr>
+<td align="right">3 s</td>
+<td align="right">920</td>
+</tr>
+<tr>
+<td align="right">4 s</td>
+<td align="right">1080</td>
+</tr>
+<tr>
+<td align="right">5 s</td>
+<td align="right">940</td>
+</tr>
+<tr>
+<td align="right">6 s</td>
+<td align="right">1060</td>
+</tr>
+</tbody></table>
+<p>可能由控制参数、系统延迟、机械振动或摩擦特性引起。</p>
+<h2 id="9-3-Integral-Windup-积分饱和"><a href="#9-3-Integral-Windup-积分饱和" class="headerlink" title="9.3 Integral Windup 积分饱和"></a>9.3 Integral Windup 积分饱和</h2><p>假设：</p>
+<ul>
+<li>目标力矩为 2000 N·m</li>
+<li>当前允许的最大压力仅能产生 1600 N·m</li>
+<li>持续存在 400 N·m 的偏差</li>
+</ul>
+<p>如果控制器仍然持续累积积分项，当限制解除或负载发生变化时，可能产生严重超调。</p>
+<p>常见处理机制称为 Anti-Windup，即抗积分饱和。</p>
+<h2 id="9-4-Dead-Time-系统延迟"><a href="#9-4-Dead-Time-系统延迟" class="headerlink" title="9.4 Dead Time 系统延迟"></a>9.4 Dead Time 系统延迟</h2><p>控制器发出指令后，到传感器观察到明显变化之间存在一定时间。</p>
+<p>可能包含：</p>
+<ul>
+<li>软件计算延迟</li>
+<li>电磁阀响应延迟</li>
+<li>液压建立时间</li>
+<li>传感器响应时间</li>
+<li>滤波延迟</li>
+<li>通信延迟</li>
+</ul>
+<p>延迟存在时，控制器可能在上一次调整尚未生效前，再次发出调整指令。</p>
+<h2 id="9-5-其他常见术语"><a href="#9-5-其他常见术语" class="headerlink" title="9.5 其他常见术语"></a>9.5 其他常见术语</h2><table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Rise Time</td>
+<td>上升时间</td>
+<td>实际值从较低位置上升到规定位置所需时间</td>
+</tr>
+<tr>
+<td>Settling Time</td>
+<td>调节时间</td>
+<td>进入规定误差带并保持稳定所需时间</td>
+</tr>
+<tr>
+<td>Steady-State Error</td>
+<td>稳态误差</td>
+<td>系统稳定后残留的偏差</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>带宽</td>
+<td>控制系统能够有效响应的频率范围</td>
+</tr>
+<tr>
+<td>Sampling Rate</td>
+<td>采样频率</td>
+<td>每秒采集数据的次数</td>
+</tr>
+<tr>
+<td>Control Cycle</td>
+<td>控制周期</td>
+<td>两次控制计算之间的时间</td>
+</tr>
+<tr>
+<td>Disturbance</td>
+<td>扰动</td>
+<td>影响控制结果的外部变化</td>
+</tr>
+<tr>
+<td>Feedforward</td>
+<td>前馈控制</td>
+<td>根据预估模型提前提供控制量</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>反馈控制</td>
+<td>根据实际测量结果进行修正</td>
+</tr>
+<tr>
+<td>Saturation</td>
+<td>饱和</td>
+<td>输出达到允许的上限或下限</td>
+</tr>
+</tbody></table>
+<p>采样频率和控制频率可能不同，需要分别确认。</p>
+<hr>
+<h1 id="10-LINK-Run-Creep-蠕动试验参数"><a href="#10-LINK-Run-Creep-蠕动试验参数" class="headerlink" title="10. LINK Run_Creep 蠕动试验参数"></a>10. LINK Run_Creep 蠕动试验参数</h1><p>根据本次讨论中的试验界面记录：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>中文</th>
+<th>设置值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Action Routine</td>
+<td>执行程序</td>
+<td>Run_Creep</td>
+</tr>
+<tr>
+<td>Motor Control</td>
+<td>电机控制模式</td>
+<td>Drag</td>
+</tr>
+<tr>
+<td>Drag On Time</td>
+<td>拖磨持续时间</td>
+<td>130 s</td>
+</tr>
+<tr>
+<td>Servo Mode</td>
+<td>伺服控制模式</td>
+<td>Pressure</td>
+</tr>
+<tr>
+<td>Pressure Level</td>
+<td>制动压力</td>
+<td>3、5、10、20 bar</td>
+</tr>
+<tr>
+<td>Drive Orientation</td>
+<td>旋转方向</td>
+<td>Forward</td>
+</tr>
+<tr>
+<td>Creep Speed Profile</td>
+<td>蠕动速度曲线</td>
+<td>0.5 rpm/min</td>
+</tr>
+<tr>
+<td>Creep Slip Action</td>
+<td>滑移处理方式</td>
+<td>Noclamp</td>
+</tr>
+<tr>
+<td>Creep Target Torque</td>
+<td>蠕动目标力矩</td>
+<td>9999 N·m</td>
+</tr>
+<tr>
+<td>Creep Torque Pgain</td>
+<td>蠕动力矩比例增益</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Creep Torque Igain</td>
+<td>蠕动力矩积分增益</td>
+<td>1</td>
+</tr>
+</tbody></table>
+<h2 id="10-1-Creep-Torque-Pgain-50"><a href="#10-1-Creep-Torque-Pgain-50" class="headerlink" title="10.1 Creep Torque Pgain = 50"></a>10.1 Creep Torque Pgain = 50</h2><p>字段名称表示蠕动力矩比例增益。</p>
+<p>其具体作用取决于：</p>
+<ul>
+<li>控制器输入信号</li>
+<li>控制器输出信号</li>
+<li>单位换算</li>
+<li>控制周期</li>
+<li>软件内部缩放</li>
+<li>当前程序启用条件</li>
+</ul>
+<p>不能直接理解为偏差 50 N·m 或增加 50 bar。</p>
+<h2 id="10-2-Creep-Torque-Igain-1"><a href="#10-2-Creep-Torque-Igain-1" class="headerlink" title="10.2 Creep Torque Igain = 1"></a>10.2 Creep Torque Igain = 1</h2><p>字段名称表示蠕动力矩积分增益。</p>
+<p>不能直接理解为每秒增加 1 N·m，也不能理解为一秒内消除偏差。</p>
+<h2 id="10-3-为什么-Pgain-为-50，Igain-为-1？"><a href="#10-3-为什么-Pgain-为-50，Igain-为-1？" class="headerlink" title="10.3 为什么 Pgain 为 50，Igain 为 1？"></a>10.3 为什么 Pgain 为 50，Igain 为 1？</h2><p>这两个参数对应的计算方式不同，可能具有不同的单位和缩放关系。</p>
+<p>因此，不能根据数值判断比例控制作用是积分控制的 50 倍。</p>
+<h2 id="10-4-Creep-Target-Torque-9999-N·m"><a href="#10-4-Creep-Target-Torque-9999-N·m" class="headerlink" title="10.4 Creep Target Torque = 9999 N·m"></a>10.4 Creep Target Torque = 9999 N·m</h2><p>9999 N·m 是界面中记录的参数值。</p>
+<p>其具体用途可能涉及目标值、限制值或程序内部约定。</p>
+<p>是否真正参与控制，需要结合对应版本的 Run_Creep 程序确认。</p>
+<h2 id="10-5-Pressure-模式下-Pgain-和-Igain-是否发挥作用？"><a href="#10-5-Pressure-模式下-Pgain-和-Igain-是否发挥作用？" class="headerlink" title="10.5 Pressure 模式下 Pgain 和 Igain 是否发挥作用？"></a>10.5 Pressure 模式下 Pgain 和 Igain 是否发挥作用？</h2><p>当前已知制动伺服模式为 Pressure。</p>
+<p>但台架可能同时存在：</p>
+<ul>
+<li>液压压力控制回路</li>
+<li>电机转速控制回路</li>
+<li>电机力矩控制回路</li>
+<li>蠕动专用控制逻辑</li>
+</ul>
+<p>因此，仅根据 Pressure 模式无法确认 Creep Torque Pgain 和 Igain 是否启用。</p>
+<p>需要进一步确认程序中这两个参数的调用条件、反馈通道和输出对象。</p>
+<hr>
+<h1 id="11-Stick-Slip-黏滑现象"><a href="#11-Stick-Slip-黏滑现象" class="headerlink" title="11. Stick-Slip 黏滑现象"></a>11. Stick-Slip 黏滑现象</h1><h2 id="11-1-什么是-Stick-Slip？"><a href="#11-1-什么是-Stick-Slip？" class="headerlink" title="11.1 什么是 Stick-Slip？"></a>11.1 什么是 Stick-Slip？</h2><p>Stick-Slip 是摩擦接触面在黏着与滑动之间反复切换的现象。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>英文</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>黏着</td>
+<td>Stick</td>
+<td>接触面暂时没有相对滑动</td>
+</tr>
+<tr>
+<td>滑动</td>
+<td>Slip</td>
+<td>接触面发生相对滑动</td>
+</tr>
+</tbody></table>
+<h2 id="11-2-黏滑产生过程"><a href="#11-2-黏滑产生过程" class="headerlink" title="11.2 黏滑产生过程"></a>11.2 黏滑产生过程</h2><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    A[电机缓慢驱动制动盘] --&gt; B[盘片暂时黏着]</span><br><span class="line">    B --&gt; C[结构弹性变形]</span><br><span class="line">    C --&gt; D[力矩逐渐增加]</span><br><span class="line">    D --&gt; E[达到静摩擦承载上限]</span><br><span class="line">    E --&gt; F[发生相对滑动]</span><br><span class="line">    F --&gt; G[弹性能释放及力矩下降]</span><br><span class="line">    G --&gt; H&#123;是否再次黏着&#125;</span><br><span class="line">    H --&gt;|是| B</span><br><span class="line">    H --&gt;|否| I[持续滑动]</span><br></pre></td></tr></table></figure>
+
+<p>黏滑是否持续发生，还受到系统刚度、阻尼、驱动速度和摩擦特性的共同影响。</p>
+<h2 id="11-3-静摩擦系数和动摩擦系数"><a href="#11-3-静摩擦系数和动摩擦系数" class="headerlink" title="11.3 静摩擦系数和动摩擦系数"></a>11.3 静摩擦系数和动摩擦系数</h2><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>英文</th>
+<th>符号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>静摩擦系数</td>
+<td>Static Friction Coefficient</td>
+<td>μs</td>
+</tr>
+<tr>
+<td>动摩擦系数</td>
+<td>Dynamic Friction Coefficient</td>
+<td>μk</td>
+</tr>
+</tbody></table>
+<p>在简化模型中，如果：</p>
+<p>$$<br>\mu_s&gt;\mu_k<br>$$</p>
+<p>则从黏着转为滑动时，摩擦力矩可能突然下降。</p>
+<p>例如：</p>
+<ul>
+<li>静摩擦系数为 0.45</li>
+<li>动摩擦系数为 0.40</li>
+<li>两侧法向力之和为 20000 N</li>
+<li>有效摩擦半径为 0.125 m</li>
+</ul>
+<p>最大静摩擦力矩：</p>
+<p>$$<br>T_s=0.45\times20000\times0.125=1125<br>$$</p>
+<p>滑动摩擦力矩：</p>
+<p>$$<br>T_k=0.40\times20000\times0.125=1000<br>$$</p>
+<p>理论力矩差：</p>
+<p>$$<br>\Delta T=1125-1000=125\ \mathrm{N\cdot m}<br>$$</p>
+<p>该数值属于简化模型中的摩擦力矩差，实际台架 BTV 还受到动态响应及测量方法影响。</p>
+<h2 id="11-4-影响黏滑的主要因素"><a href="#11-4-影响黏滑的主要因素" class="headerlink" title="11.4 影响黏滑的主要因素"></a>11.4 影响黏滑的主要因素</h2><table>
+<thead>
+<tr>
+<th>因素</th>
+<th>可能产生的影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>静动摩擦系数差</td>
+<td>影响滑动开始时的力矩下降</td>
+</tr>
+<tr>
+<td>摩擦系数随速度变化</td>
+<td>可能促进或抑制自激振动</td>
+</tr>
+<tr>
+<td>接触刚度</td>
+<td>影响弹性储能及系统响应</td>
+</tr>
+<tr>
+<td>系统阻尼</td>
+<td>影响振动能量耗散</td>
+</tr>
+<tr>
+<td>制动压力</td>
+<td>改变法向载荷及接触状态</td>
+</tr>
+<tr>
+<td>温度</td>
+<td>改变摩擦材料及摩擦膜特性</td>
+</tr>
+<tr>
+<td>摩擦片压缩量</td>
+<td>影响系统柔度和受力状态</td>
+</tr>
+<tr>
+<td>制动盘表面</td>
+<td>影响局部摩擦状态</td>
+</tr>
+<tr>
+<td>卡钳及支架刚度</td>
+<td>影响结构振动和耦合</td>
+</tr>
+<tr>
+<td>台架控制参数</td>
+<td>可能影响测量到的动态波动</td>
+</tr>
+</tbody></table>
+<hr>
+<h1 id="12-PID-控制振荡与摩擦黏滑的区别"><a href="#12-PID-控制振荡与摩擦黏滑的区别" class="headerlink" title="12. PID 控制振荡与摩擦黏滑的区别"></a>12. PID 控制振荡与摩擦黏滑的区别</h1><p>进行 Stick-Slip 试验时，需要区分控制系统引入的波动与摩擦系统本身产生的波动。</p>
+<table>
+<thead>
+<tr>
+<th>对比项目</th>
+<th>控制系统振荡</th>
+<th>摩擦黏滑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主要来源</td>
+<td>回路增益、延迟等</td>
+<td>摩擦接触状态及结构动力学</td>
+</tr>
+<tr>
+<td>压力曲线</td>
+<td>可能明显波动</td>
+<td>可能基本稳定</td>
+</tr>
+<tr>
+<td>力矩曲线</td>
+<td>可能呈周期性变化</td>
+<td>可能出现缓升和突降</td>
+</tr>
+<tr>
+<td>转速曲线</td>
+<td>可能偏离控制目标</td>
+<td>可能出现瞬时停滞及滑动</td>
+</tr>
+<tr>
+<td>温度敏感性</td>
+<td>取决于系统特性</td>
+<td>可能较为明显</td>
+</tr>
+<tr>
+<td>材料敏感性</td>
+<td>负载变化也会影响回路</td>
+<td>与摩擦材料特性密切相关</td>
+</tr>
+<tr>
+<td>参数敏感性</td>
+<td>可能明显</td>
+<td>也可能受控制回路耦合影响</td>
+</tr>
+</tbody></table>
+<p>以上特征用于辅助判断，不能作为单独的故障判定依据。</p>
+<h2 id="12-1-推荐同步观察的通道"><a href="#12-1-推荐同步观察的通道" class="headerlink" title="12.1 推荐同步观察的通道"></a>12.1 推荐同步观察的通道</h2><table>
+<thead>
+<tr>
+<th>通道</th>
+<th>中文</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Target Pressure</td>
+<td>目标压力</td>
+</tr>
+<tr>
+<td>Actual Pressure</td>
+<td>实际压力</td>
+</tr>
+<tr>
+<td>Brake Torque</td>
+<td>制动力矩</td>
+</tr>
+<tr>
+<td>Target Speed</td>
+<td>目标转速</td>
+</tr>
+<tr>
+<td>Actual Speed</td>
+<td>实际转速</td>
+</tr>
+<tr>
+<td>Motor Current</td>
+<td>电机电流</td>
+</tr>
+<tr>
+<td>Motor Torque</td>
+<td>电机力矩</td>
+</tr>
+<tr>
+<td>Angular Position</td>
+<td>主轴转角</td>
+</tr>
+<tr>
+<td>Acceleration</td>
+<td>振动加速度</td>
+</tr>
+<tr>
+<td>SPL</td>
+<td>声压级</td>
+</tr>
+<tr>
+<td>Disc Temperature</td>
+<td>制动盘温度</td>
+</tr>
+</tbody></table>
+<h2 id="12-2-异常排查思路"><a href="#12-2-异常排查思路" class="headerlink" title="12.2 异常排查思路"></a>12.2 异常排查思路</h2><table>
+<thead>
+<tr>
+<th>观察现象</th>
+<th>优先排查方向</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>压力稳定，力矩出现锯齿波动</td>
+<td>摩擦黏滑、结构弹性及速度变化</td>
+</tr>
+<tr>
+<td>压力和力矩同步振荡</td>
+<td>液压控制系统及通道延迟</td>
+</tr>
+<tr>
+<td>电机电流和转速明显振荡</td>
+<td>驱动控制及负载变化</td>
+</tr>
+<tr>
+<td>固定盘转角出现重复力矩峰值</td>
+<td>盘厚差、跳动、盘面及装夹</td>
+</tr>
+<tr>
+<td>建压瞬间出现明显超调</td>
+<td>控制响应及液压延迟</td>
+</tr>
+<tr>
+<td>特定温度下反复出现波动</td>
+<td>摩擦材料温度特性</td>
+</tr>
+<tr>
+<td>仅极低速出现明显力矩突降</td>
+<td>静动摩擦转换及低速控制</td>
+</tr>
+</tbody></table>
+<p>分析前应确认采样频率、滤波参数及各通道时间同步情况。</p>
+<hr>
+<h1 id="13-BTV-制动力矩波动"><a href="#13-BTV-制动力矩波动" class="headerlink" title="13. BTV 制动力矩波动"></a>13. BTV 制动力矩波动</h1><p>BTV 全称为 Brake Torque Variation。</p>
+<h2 id="13-1-峰峰值计算"><a href="#13-1-峰峰值计算" class="headerlink" title="13.1 峰峰值计算"></a>13.1 峰峰值计算</h2><p>一种常见的波动计算方式为：</p>
+<p>$$<br>BTV_{pp}=T_{max}-T_{min}<br>$$</p>
+<p>例如：</p>
+<ul>
+<li>最大力矩为 1050 N·m</li>
+<li>最小力矩为 950 N·m</li>
+</ul>
+<p>计算得：</p>
+<p>$$<br>BTV_{pp}=1050-950=100\ \mathrm{N\cdot m}<br>$$</p>
+<p>具体报告可能采用不同的峰谷识别、滤波及统计方式，应以对应试验方法为准。</p>
+<h2 id="13-2-相对力矩波动率"><a href="#13-2-相对力矩波动率" class="headerlink" title="13.2 相对力矩波动率"></a>13.2 相对力矩波动率</h2><p>$$<br>BTV%=\frac{BTV}{|T_{avg}|}\times100%<br>$$</p>
+<p>例如：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th align="right">样件 A</th>
+<th align="right">样件 B</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>平均力矩</td>
+<td align="right">700</td>
+<td align="right">1400</td>
+</tr>
+<tr>
+<td>最大力矩</td>
+<td align="right">740</td>
+<td align="right">1440</td>
+</tr>
+<tr>
+<td>最小力矩</td>
+<td align="right">660</td>
+<td align="right">1360</td>
+</tr>
+<tr>
+<td>BTV</td>
+<td align="right">80</td>
+<td align="right">80</td>
+</tr>
+<tr>
+<td>波动率</td>
+<td align="right">11.43%</td>
+<td align="right">5.71%</td>
+</tr>
+</tbody></table>
+<p>尽管样件 B 的相对波动率降低约一半，但绝对力矩波动仍然为 80 N·m。</p>
+<p>评价黏滑性能时，建议同时关注：</p>
+<ul>
+<li>BTV 绝对值</li>
+<li>BTV 相对波动率</li>
+<li>平均制动力矩</li>
+<li>黏滑发生次数</li>
+<li>黏滑发生速度区间</li>
+<li>单次力矩下降幅度</li>
+<li>振动加速度</li>
+<li>噪声频率及声压级</li>
+</ul>
+<p>平均力矩接近零时，相对波动率容易失真。</p>
+<h2 id="13-3-升速试验的注意事项"><a href="#13-3-升速试验的注意事项" class="headerlink" title="13.3 升速试验的注意事项"></a>13.3 升速试验的注意事项</h2><p>0.5 rpm/min 表示每分钟转速增加 0.5 rpm。</p>
+<p>假设从零开始线性升速：</p>
+<p>$$<br>n(t)=\frac{0.5}{60}t<br>$$</p>
+<table>
+<thead>
+<tr>
+<th align="right">时间</th>
+<th align="right">理论转速</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0 s</td>
+<td align="right">0 rpm</td>
+</tr>
+<tr>
+<td align="right">30 s</td>
+<td align="right">0.25 rpm</td>
+</tr>
+<tr>
+<td align="right">60 s</td>
+<td align="right">0.50 rpm</td>
+</tr>
+<tr>
+<td align="right">90 s</td>
+<td align="right">0.75 rpm</td>
+</tr>
+<tr>
+<td align="right">120 s</td>
+<td align="right">1.00 rpm</td>
+</tr>
+</tbody></table>
+<p>实际程序可能包含初始等待、起步和结束保持阶段。</p>
+<p>比较不同升速率的试验结果时，应根据相同的实际速度区间进行对照。</p>
+<hr>
+<h1 id="14-Excel-WPS-模拟-PI-控制"><a href="#14-Excel-WPS-模拟-PI-控制" class="headerlink" title="14. Excel / WPS 模拟 PI 控制"></a>14. Excel / WPS 模拟 PI 控制</h1><p>本节可以自行修改 Pgain 和 Igain，观察力矩变化趋势。</p>
+<p>仅用于离线学习计算。</p>
+<h2 id="14-1-参数设置"><a href="#14-1-参数设置" class="headerlink" title="14.1 参数设置"></a>14.1 参数设置</h2><p>在 Excel 或 WPS 中设置以下单元格。</p>
+<table>
+<thead>
+<tr>
+<th>单元格</th>
+<th>参数</th>
+<th align="right">输入数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>K2</td>
+<td>目标力矩</td>
+<td align="right">1000</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>基础压力</td>
+<td align="right">20</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>初始力矩</td>
+<td align="right">980</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>每 bar 对应力矩增量</td>
+<td align="right">50</td>
+</tr>
+<tr>
+<td>K6</td>
+<td>Pgain</td>
+<td align="right">0.01</td>
+</tr>
+<tr>
+<td>K7</td>
+<td>Igain</td>
+<td align="right">0.005</td>
+</tr>
+<tr>
+<td>K8</td>
+<td>演算时间间隔</td>
+<td align="right">1</td>
+</tr>
+</tbody></table>
+<h2 id="14-2-数据表设置"><a href="#14-2-数据表设置" class="headerlink" title="14.2 数据表设置"></a>14.2 数据表设置</h2><table>
+<thead>
+<tr>
+<th>列</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>时间</td>
+</tr>
+<tr>
+<td>B</td>
+<td>实际力矩</td>
+</tr>
+<tr>
+<td>C</td>
+<td>偏差</td>
+</tr>
+<tr>
+<td>D</td>
+<td>P 修正量</td>
+</tr>
+<tr>
+<td>E</td>
+<td>I 修正量</td>
+</tr>
+<tr>
+<td>F</td>
+<td>压力指令</td>
+</tr>
+<tr>
+<td>G</td>
+<td>目标力矩</td>
+</tr>
+</tbody></table>
+<h2 id="14-3-第-2-行公式"><a href="#14-3-第-2-行公式" class="headerlink" title="14.3 第 2 行公式"></a>14.3 第 2 行公式</h2><table>
+<thead>
+<tr>
+<th>单元格</th>
+<th>公式或数值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A2</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>B2</td>
+<td><code>=$K$4</code></td>
+</tr>
+<tr>
+<td>C2</td>
+<td><code>=G2-B2</code></td>
+</tr>
+<tr>
+<td>D2</td>
+<td><code>=$K$6*C2</code></td>
+</tr>
+<tr>
+<td>E2</td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>F2</td>
+<td><code>=$K$3+D2+E2</code></td>
+</tr>
+<tr>
+<td>G2</td>
+<td><code>=$K$2</code></td>
+</tr>
+</tbody></table>
+<h2 id="14-4-第-3-行公式"><a href="#14-4-第-3-行公式" class="headerlink" title="14.4 第 3 行公式"></a>14.4 第 3 行公式</h2><table>
+<thead>
+<tr>
+<th>单元格</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A3</td>
+<td><code>=A2+$K$8</code></td>
+</tr>
+<tr>
+<td>B3</td>
+<td><code>=$K$4+$K$5*(F2-$K$3)</code></td>
+</tr>
+<tr>
+<td>C3</td>
+<td><code>=G3-B3</code></td>
+</tr>
+<tr>
+<td>D3</td>
+<td><code>=$K$6*C3</code></td>
+</tr>
+<tr>
+<td>E3</td>
+<td><code>=E2+$K$7*C2*$K$8</code></td>
+</tr>
+<tr>
+<td>F3</td>
+<td><code>=$K$3+D3+E3</code></td>
+</tr>
+<tr>
+<td>G3</td>
+<td><code>=$K$2</code></td>
+</tr>
+</tbody></table>
+<p>选中 A3:G3，向下填充至第 32 行。</p>
+<p>计算时保留原始精度，通过单元格格式调整显示小数位数。</p>
+<h2 id="14-5-绘制曲线"><a href="#14-5-绘制曲线" class="headerlink" title="14.5 绘制曲线"></a>14.5 绘制曲线</h2><p>第一张图：</p>
+<ul>
+<li>X 轴为 A 列时间</li>
+<li>Y 轴为 B 列实际力矩</li>
+<li>Y 轴为 G 列目标力矩</li>
+</ul>
+<p>第二张图：</p>
+<ul>
+<li>X 轴为 A 列时间</li>
+<li>Y 轴为 D 列比例修正量</li>
+<li>Y 轴为 E 列积分修正量</li>
+</ul>
+<p>建议使用带直线的 XY 散点图。</p>
+<h2 id="14-6-模拟练习"><a href="#14-6-模拟练习" class="headerlink" title="14.6 模拟练习"></a>14.6 模拟练习</h2><p>仅修改 Excel 模型中的参数。</p>
+<table>
+<thead>
+<tr>
+<th>练习</th>
+<th align="right">Pgain</th>
+<th align="right">Igain</th>
+<th>观察内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td align="right">0.010</td>
+<td align="right">0</td>
+<td>稳态误差</td>
+</tr>
+<tr>
+<td>2</td>
+<td align="right">0.010</td>
+<td align="right">0.001</td>
+<td>积分补偿速度</td>
+</tr>
+<tr>
+<td>3</td>
+<td align="right">0.010</td>
+<td align="right">0.005</td>
+<td>正常收敛过程</td>
+</tr>
+<tr>
+<td>4</td>
+<td align="right">0.010</td>
+<td align="right">0.010</td>
+<td>积分作用增强后的响应</td>
+</tr>
+<tr>
+<td>5</td>
+<td align="right">0.025</td>
+<td align="right">0</td>
+<td>比例过大导致的模型振荡</td>
+</tr>
+</tbody></table>
+<p>原始参数下的计算验证结果：</p>
+<table>
+<thead>
+<tr>
+<th align="right">时间</th>
+<th align="right">实际力矩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">0 s</td>
+<td align="right">980.00 N·m</td>
+</tr>
+<tr>
+<td align="right">5 s</td>
+<td align="right">995.00 N·m</td>
+</tr>
+<tr>
+<td align="right">10 s</td>
+<td align="right">998.26 N·m</td>
+</tr>
+<tr>
+<td align="right">20 s</td>
+<td align="right">999.79 N·m</td>
+</tr>
+<tr>
+<td align="right">30 s</td>
+<td align="right">999.97 N·m</td>
+</tr>
+</tbody></table>
+<p>将 Igain 修改为 0 后，最终力矩约为 986.67 N·m。</p>
+<p>该模型将系统响应简化为延迟一个采样周期，未包含真实液压动态、输出限幅和传感器噪声。</p>
+<p>不得将上述演算参数直接用于实际台架整定。</p>
+<hr>
+<h1 id="15-核心知识总结"><a href="#15-核心知识总结" class="headerlink" title="15. 核心知识总结"></a>15. 核心知识总结</h1><table>
+<thead>
+<tr>
+<th>知识点</th>
+<th>核心理解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Error</td>
+<td>目标值和实际值相差多少</td>
+</tr>
+<tr>
+<td>Pgain</td>
+<td>当前偏差应该产生多大的立即修正</td>
+</tr>
+<tr>
+<td>Igain</td>
+<td>持续偏差应该累积多少补偿</td>
+</tr>
+<tr>
+<td>Dgain</td>
+<td>根据变化趋势进行修正</td>
+</tr>
+<tr>
+<td>PI</td>
+<td>兼顾当前偏差和持续偏差</td>
+</tr>
+<tr>
+<td>PID</td>
+<td>在 PI 基础上增加变化趋势反馈</td>
+</tr>
+<tr>
+<td>Pressure Control</td>
+<td>维持目标制动压力</td>
+</tr>
+<tr>
+<td>Torque Control</td>
+<td>维持目标制动力矩</td>
+</tr>
+<tr>
+<td>Overshoot</td>
+<td>实际值超过目标值</td>
+</tr>
+<tr>
+<td>Oscillation</td>
+<td>实际值反复波动</td>
+</tr>
+<tr>
+<td>Stick-Slip</td>
+<td>黏着与滑动交替发生</td>
+</tr>
+<tr>
+<td>BTV</td>
+<td>制动力矩波动</td>
+</tr>
+</tbody></table>
+<p>对于刹车片摩擦材料及 NVH 研究，应特别关注以下三个问题。</p>
+<ol>
+<li>台架当前真正控制的物理量是什么？</li>
+<li>测量到的力矩波动来自摩擦副、结构振动，还是控制系统？</li>
+<li>摩擦材料改善后，绝对力矩波动、相对波动率及振动噪声是否同时改善？</li>
+</ol>
+<hr>
+<h1 id="16-参考资料"><a href="#16-参考资料" class="headerlink" title="16. 参考资料"></a>16. 参考资料</h1><h2 id="自动控制"><a href="#自动控制" class="headerlink" title="自动控制"></a>自动控制</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://www.ni.com/en/shop/labview/pid-theory-explained.html">NI — The PID Controller &amp; Theory Explained</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.mathworks.com/help/control/ug/proportional-integral-derivative-pid-controllers.html">MathWorks — PID Controllers</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.mathworks.com/help/simulink/slref/anti-windup-control-using-a-pid-controller.html">MathWorks — Anti-Windup Control</a></li>
+</ul>
+<h2 id="制动系统"><a href="#制动系统" class="headerlink" title="制动系统"></a>制动系统</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://www.mathworks.com/help/sdl/ref/discbrake.html">MathWorks — Disc Brake</a></li>
+</ul>
+<h2 id="黏滑及制动噪声"><a href="#黏滑及制动噪声" class="headerlink" title="黏滑及制动噪声"></a>黏滑及制动噪声</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://doi.org/10.4271/2012-01-1824">SAE 2012-01-1824 — Research for Brake Creep Groan Noise with Dynamometer</a></li>
+<li><a target="_blank" rel="noopener" href="https://doi.org/10.4271/2020-01-1505">SAE 2020-01-1505 — Characterization of Brake Creep Groan Vibrations</a></li>
+</ul>
+<hr>
+<blockquote>
+<p>本文用于制动台架控制原理学习及试验数据分析。LINK 专用参数的实际单位、控制对象、启用条件及软件内部计算方式，应以对应版本的官方技术说明和试验程序为准。</p>
+</blockquote>
+
+    </div>
+</article>
+            </div>
+            <div class="aside">
+    
+        <div class="box widget">
+    <div class="introduction">
+        <p><img src="/images/avatar.jpg" alt="head-sculpture" /></p>
+        <p class="name">
+            
+        </p>
+        <p class="slogan">博闻强识而让    敦善行而不怠</p>
+    </div>
+</div>
+    
+        
+<div class="box widget">
+    <div class="title">最新</div>
+    <ul class="item-box">
+        
+            
+                <li><a href="/2026/12/27/%E5%88%B6%E5%8A%A8%E5%85%AC%E5%BC%8F%E4%B8%8E%E7%AE%97%E4%BE%8B/">8*</a></li>
+            
+        
+            
+                <li><a href="/2026/12/27/PID%E6%8E%A7%E5%88%B6/">PID 控制原理</a></li>
+            
+        
+            
+                <li><a href="/2026/12/25/iso-6310-gbt-22311-compressibility-v3/">刹车片压缩量与热膨胀：ISO 6310 和 GB/T 22311 对比及在线计算</a></li>
+            
+        
+            
+                <li><a href="/2026/07/27/Office2003/">Microsoft Office 2003简体中文企业用专业版 （SP3补丁包及2007兼容包）</a></li>
+            
+        
+            
+                <li><a href="/2026/07/26/a4-letter-envelope-size-comparison/">letter</a></li>
+            
+        
+            
+                <li><a href="/2026/07/05/%E5%B8%B8%E8%AF%862/">常识2</a></li>
+            
+        
+            
+                <li><a href="/2026/06/13/1.%20%E5%BA%95%E6%96%99%E6%9E%84%E6%88%90%E5%A6%82%E4%BD%95%E7%9B%B4%E6%8E%A5%E5%BD%B1%E5%93%8D%E6%91%A9%E6%93%A6%E7%B3%BB%E6%95%B0_%E5%89%AF%E6%9C%AC/">动能回收：单踏板 vs CRBS</a></li>
+            
+        
+            
+                <li><a href="/2026/06/12/%E7%BC%A9%E5%86%99/">bp shim clip</a></li>
+            
+        
+    </ul>
+</div>
+
+    
+        
+    <div class="box widget">
+        <div class="title">分类</div>
+        <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/Arch/">Arch</a><span class="category-list-count">31</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/Arch/Autocad/">Autocad</a><span class="category-list-count">3</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Arch/wiki/">wiki</a><span class="category-list-count">3</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/Brake-Squeal-Groan/">Brake Squeal/Groan</a><span class="category-list-count">5</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/FUCK%E7%BD%91%E8%AF%BE/">FUCK网课</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Office/">Office</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/brake/">brake</a><span class="category-list-count">44</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/brake/Tesla/">Tesla</a><span class="category-list-count">1</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/test/">test</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%A5%87%E6%B7%AB/">奇淫</a><span class="category-list-count">5</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%A5%87%E6%B7%AB/Windows/">Windows</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%A5%87%E6%B7%AB/office/">office</a><span class="category-list-count">3</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%AE%89%E5%85%A8/">安全</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%B8%B8%E8%AF%86/">常识</a><span class="category-list-count">6</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E6%96%87%E7%8C%AE%E6%9C%9F%E5%88%8A/">文献期刊</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%9E%8E%E5%86%99/">瞎写</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%A4%BE%E4%BC%9A/">社会</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%AC%94%E8%AE%B0/">笔记</a><span class="category-list-count">9</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%BD%91%E5%B7%A5/">网工</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%F0%9F%8F%84/">🏄</a><span class="category-list-count">4</span><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="/categories/%F0%9F%8F%84/%E7%9E%8E%E5%86%99/">瞎写</a><span class="category-list-count">1</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%F0%9F%8F%84/%E7%9E%8E%E8%BD%AC/">瞎转</a><span class="category-list-count">3</span></li></ul></li><li class="category-list-item"><a class="category-list-link" href="/categories/%EF%A3%BF/"></a><span class="category-list-count">7</span></li></ul>
+    </div>
+
+    
+        
+  <div class="box widget">
+    <div class="title">归档</div>
+    <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">2026-12</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">2026-07</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/06/">2026-06</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/05/">2026-05</a><span class="archive-list-count">24</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/04/">2026-04</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/12/">2024-12</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/05/">2023-05</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/04/">2023-04</a><span class="archive-list-count">11</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/02/">2023-02</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/12/">2022-12</a><span class="archive-list-count">14</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/05/">2022-05</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/04/">2022-04</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/02/">2022-02</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/01/">2022-01</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/12/">2021-12</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/11/">2021-11</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/10/">2021-10</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/09/">2021-09</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/02/">2021-02</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/12/">2020-12</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/10/">2020-10</a><span class="archive-list-count">4</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/07/">2020-07</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2020/02/">2020-02</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/04/">2019-04</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2019/02/">2019-02</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2018/05/">2018-05</a><span class="archive-list-count">1</span></li></ul>
+  </div>
+
+    
+        
+    <div class="box widget">
+        <div class="title">标签</div>
+        <div class="item-box cloud-label">
+            <a href="/tags/hexo/" style="font-size: 20px;">hexo</a> <a href="/tags/%E5%8E%8B%E7%BC%A9%E9%87%8F/" style="font-size: 10px;">压缩量</a> <a href="/tags/%E7%83%AD%E8%86%A8%E8%83%80/" style="font-size: 10px;">热膨胀</a> <a href="/tags/%E7%9E%8E%E5%86%99/" style="font-size: 20px;">瞎写</a>
+        </div>
+    </div>
+
+    
+</div>
+        </section>
+        <footer class="footer">
+    <div class="global-width footer-box">
+        <div class="copyright">
+            <span>Copyright &copy; 2019</span>
+            <span class="dotted">|</span>
+            <span>Powered by <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a></span>
+            <span class="dotted">|</span>
+            <span>Theme by <a href="javascript:">Loren</a></span>
+            <span class="dotted">|</span>
+            <span><a target="_blank" rel="noopener" href="http://www.beian.miit.gov.cn">浙ICP备18016660号-1</a></span>
+        </div>
+    </div>
+</footer>
+    </div>
+
+<script>
+    hljs.initHighlightingOnLoad();
+</script>
+</body>
+</html>
